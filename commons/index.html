@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Compute Commons</title>
+<style>@charset "UTF-8";
+:root{--ink:#151513;--muted:#62615c;--paper:#fff;--ivory:#f5f3ee;--line:#d6d3cb;--accent:#be3213;--orange:#e53c13;--serif:Garamond,"Palatino Linotype",Georgia,serif;--sans:"Franklin Gothic Medium","Segoe UI",Arial,sans-serif;--mono:Consolas,"Courier New",monospace;--gutter:clamp(22px,5.3vw,86px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);font-weight:400}body:has(#main:empty){min-height:100vh}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}button[hidden],[hidden]{display:none!important}.skip{position:absolute;left:1em;top:-80px;z-index:10;background:black;color:white;padding:10px}.skip:focus{top:10px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:20px var(--gutter);border-bottom:1px solid var(--ink);min-height:84px;position:relative;z-index:2;background:white}.brand{display:inline-flex;align-items:center;gap:12px;min-width:175px;font-size:20px;line-height:1.04;letter-spacing:-.04em;font-weight:600}.mark{display:inline-grid;grid-template-columns:repeat(8,3px);align-items:end;gap:2px;height:34px;flex-shrink:0}.mark i{background:var(--orange);height:100%}.mark i:nth-child(1),.mark i:nth-child(8){height:42%}.mark i:nth-child(2),.mark i:nth-child(7){height:63%}.mark i:nth-child(3),.mark i:nth-child(6){height:83%}.header nav{display:flex;gap:clamp(15px,2.15vw,38px);font-size:15px;justify-content:center;align-items:center;flex-wrap:wrap}.header nav a{padding:8px 0;white-space:nowrap}.header nav [aria-current=page]{border-bottom:2px solid var(--orange)}.head-action{flex:none}.button{border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:12px 19px;min-height:46px;background:white;color:var(--ink);font-size:15px;text-decoration:none;font-family:var(--sans);line-height:1.25;max-width:100%;text-align:center}.button:hover{text-decoration:none;background:var(--ivory)}.button.primary{background:var(--ink);color:white}.button.primary:hover{background:#353532}.button.compact{min-height:40px;padding:10px 14px;font-size:14px}.button.red{background:var(--accent);border-color:var(--accent);color:white}.button.red:hover{background:#9a2c14}.button.text{border:0;padding-left:0;padding-right:0;justify-content:flex-start}.button.text:hover{background:transparent;text-decoration:underline}.button.small{font-size:14px;min-height:36px;padding:7px 11px}.button-row{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin:24px 0 0}.signal{display:inline-block;width:9px;height:9px;border:1px solid var(--muted);border-radius:50%;margin-right:8px;vertical-align:1px}.signal.on{background:var(--orange);border-color:var(--orange)}.live-banner{padding:10px var(--gutter);background:var(--ink);color:white;display:flex;align-items:center;gap:8px;font-size:14px}.live-banner a{margin-left:auto;text-decoration:underline}.live-banner .signal{flex:none}
+#main{outline:none;min-height:68vh}.container{padding:0 var(--gutter);max-width:1600px;margin:auto}.hero{min-height:490px;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:5vw;align-items:center;padding-top:58px;padding-bottom:50px}.hero h1{font-size:clamp(57px,6.1vw,104px);line-height:.92;letter-spacing:-.055em;margin:0 0 25px;font-family:var(--serif);font-weight:400}.hero h1 em{font-weight:400;color:var(--ink)}.hero p{font-size:clamp(18px,1.55vw,23px);max-width:600px;line-height:1.4;margin:15px 0}.hero .intro{font-size:clamp(14px,1.05vw,17px);color:var(--muted);max-width:520px}.hero-figure{margin:0;min-width:0}.hero-figure canvas{width:100%;height:auto;aspect-ratio:1.15;display:block}.figure-caption{font:12px/1.5 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:10px 0 0;display:flex;justify-content:space-between;gap:15px}.real-state{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:0 var(--gutter)}.state-grid{max-width:1600px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.metric{padding:21px 20px 21px 0;min-width:0}.metric+.metric{border-left:1px solid var(--line);padding-left:24px}.metric small{display:block;font:12px/1.3 var(--mono);color:var(--muted);margin-bottom:5px}.metric strong{font:normal clamp(24px,2.4vw,36px)/1.15 var(--serif);overflow-wrap:anywhere}.metric .micro{margin-top:4px;font-size:12px;color:var(--muted);display:block}.section{padding-top:48px;padding-bottom:50px}.heading-line{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:15px;margin-bottom:25px}.heading-line h2{margin:0}.heading-line a{font-size:15px;text-decoration:underline;text-underline-offset:4px;flex:none}.section h2,.page-title h1{font:normal clamp(38px,4.1vw,64px)/1 var(--serif);letter-spacing:-.035em}.section h3{font:normal 30px/1.08 var(--serif);letter-spacing:-.015em}.catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.study-card{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;min-width:0}.study-card:hover{border-color:var(--orange)}.study-card .study-art{background:var(--ivory);width:100%;aspect-ratio:1.85;display:block}.discipline{font:12px/1.2 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.03em;margin-bottom:12px}.study-card h3{font-size:clamp(26px,2.9vw,38px);margin:17px 0 9px}.study-card p{font-size:16px;margin:0 0 15px;flex:1}.study-card .card-meta{font:13px/1.4 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:12px 0}.study-card .action{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:10px 0;font-size:16px}.study-card .action b{font-size:21px;color:var(--accent);font-weight:400}.institution{background:var(--ink);color:white;padding:50px var(--gutter)}.institution-inner{max-width:1470px;margin:auto;display:grid;grid-template-columns:1fr 1.4fr;gap:7vw;align-items:start}.institution h2{font:normal clamp(38px,4vw,58px)/1 var(--serif);margin:0;letter-spacing:-.03em}.institution-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}.institution-grid article{border-top:1px solid #777;padding-top:12px}.institution-grid h3{font:normal 25px/1.1 var(--serif);margin:0 0 8px}.institution-grid p{font-size:15px;color:#ddd;margin:0}.institution-grid .redmark{color:#ffa58f}.page-title{padding-top:40px;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:28px}.page-title h1{margin:5px 0 15px;font-size:clamp(44px,5.3vw,78px)}.page-title p{max-width:770px;margin:0 0 8px;font-size:19px;color:var(--muted)}.breadcrumb{font-size:14px;color:var(--muted);display:inline-block;margin-top:5px}.subtle{color:var(--muted);font-size:14px}.note{border-left:3px solid var(--orange);padding:10px 15px;background:var(--ivory);font-size:15px;margin:18px 0}.note b{font-weight:600}.content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,5vw,75px);align-items:start}.content-grid.wide-left{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.main-block{margin-bottom:36px}.main-block h2,.side-block h2{font:normal 34px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 16px}.main-block h3{font:normal 25px/1.1 var(--serif);margin:25px 0 7px}.main-block p{margin:0 0 14px;max-width:75ch}.side-block{border-top:3px solid var(--ink);padding-top:18px}.side-block canvas{width:100%;background:var(--ivory);aspect-ratio:1.6}.rule{border:0;border-top:1px solid var(--line);margin:27px 0}.data-list{margin:0 0 20px}.data-list div{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}.data-list dt{color:var(--muted);font-size:14px}.data-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.large-number{font:normal clamp(46px,6vw,80px)/1 var(--serif);letter-spacing:-.04em}.num-label{font:13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.025em;color:var(--muted)}.form{display:grid;gap:16px}.form-group{display:grid;gap:7px;min-width:0}.form-group label,fieldset legend{font-size:15px;font-weight:600}.form input[type=number],.form input[type=text],.form select,.form textarea,.select{border:1px solid #777;border-radius:0;background:white;color:var(--ink);padding:11px 12px;width:100%;min-height:46px}.form textarea{min-height:110px;resize:vertical}.form input[type=range]{width:100%;accent-color:var(--orange);cursor:pointer;height:28px}.form input[type=checkbox],.form input[type=radio],.check-line input{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:2px 0}.check-line{display:flex;align-items:flex-start;gap:12px;font-size:15px;cursor:pointer}.check-line span{flex:1}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:15px;font-size:15px}.option:has(input:checked){border-color:var(--ink);box-shadow:inset 3px 0 var(--orange)}.option strong{display:block;font-size:17px}.option span{display:block;color:var(--muted);margin-top:3px}fieldset{border:0;padding:0;margin:0;min-width:0}.stack{display:grid;gap:10px}.pledge-summary{padding:23px;background:var(--ivory);border-top:3px solid var(--ink)}.pledge-summary .large-number{margin:6px 0 10px}.time-strip{display:flex;gap:3px;align-items:flex-end;height:45px;margin:20px 0 4px}.time-strip i{flex:1;background:var(--line);height:45%}.time-strip i:nth-child(4n+1){height:68%}.time-strip i.offered{background:var(--orange);height:100%}.time-label{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}.section-end{padding-bottom:55px}.empty{border:1px solid var(--line);padding:32px;max-width:900px}.empty h2{font:normal 35px/1.1 var(--serif);margin:0 0 12px}.empty p{color:var(--muted);margin:0}.workbench{background:var(--ivory);border-top:3px solid var(--ink);padding:25px;margin:25px 0}.workbench h2{font:normal 34px/1.1 var(--serif);margin:0 0 10px}.workbench .button-row{margin:15px 0}.batches{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:18px 0}.batches i{height:23px;background:#d9d6d0}.batches i.mine{background:var(--orange)}.batches i.other{background:#777}.batches i.assigned{border:1px solid var(--ink);background:white}.legend{display:flex;flex-wrap:wrap;gap:18px;font:12px/1.3 var(--mono);color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;background:#d9d6d0}.legend .mine{background:var(--orange)}.legend .other{background:#777}.legend .assigned{background:white;border:1px solid var(--ink)}.work-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px}.work-stats strong{display:block;font:normal 34px/1 var(--serif)}.work-stats small{color:var(--muted);font-size:12px}.status-box{min-height:46px;font-size:16px;line-height:1.4;margin:17px 0 5px}.status-box[role=status]{border-top:1px solid var(--line);padding-top:12px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}.result-number{border-top:1px solid var(--ink);padding-top:12px}.result-number strong{display:block;font:normal 44px/1 var(--serif);letter-spacing:-.025em}.result-number span{font-size:14px;display:block;margin-top:8px;color:var(--muted)}.table-wrap{overflow:auto;max-width:100%;margin:15px 0}table{width:100%;border-collapse:collapse;font:14px/1.4 var(--sans)}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}td:last-child,th:last-child{text-align:right}.asset-row{border-top:1px solid var(--ink);padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:start}.asset-row h3{font:normal 30px/1.1 var(--serif);margin:0 0 8px}.asset-row p{font-size:15px;margin:0 0 5px}.asset-row .button-row{margin:0}.ballot-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 60px;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.ballot-row label{font:normal 24px/1.1 var(--serif);cursor:pointer;display:flex;gap:12px;align-items:center}.ballot-row input{accent-color:var(--accent);width:20px;height:20px}.vote-bar{height:10px;background:var(--line)}.vote-bar i{display:block;height:100%;background:var(--orange)}.ballot-row .count{font:16px var(--mono);text-align:right}.anchor-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}.steps{display:flex;gap:12px;margin:0 0 26px;flex-wrap:wrap;font:12px/1.4 var(--mono);color:var(--muted)}.steps span{padding-bottom:7px;border-bottom:1px solid var(--line)}.steps .current{color:var(--ink);border-color:var(--orange)}.footer{border-top:1px solid var(--ink);padding:22px var(--gutter);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.footer a{color:var(--ink)}.footer a:first-child{font-weight:600}.toast{background:var(--ink);color:white;padding:14px 20px;box-shadow:0 3px 18px #0003}.storage-notice{color:var(--accent);font-size:13px}
+@media(max-width:1080px){.header{gap:16px}.header nav{gap:16px;font-size:14px}.brand{min-width:auto;font-size:18px}.brand .mark{height:26px;grid-template-columns:repeat(8,2px)}.hero{gap:4vw}.catalogue{gap:18px}.hero h1{font-size:clamp(52px,6.5vw,82px)}}
+@media(max-width:840px){.header{flex-wrap:wrap;gap:12px;min-height:0;padding:15px var(--gutter)}.header nav{order:3;width:100%;justify-content:flex-start;gap:20px;border-top:1px solid var(--line);padding-top:6px;overflow:auto;flex-wrap:nowrap}.header .head-action{margin-left:auto}.hero{grid-template-columns:1fr;min-height:0;gap:18px;padding-top:40px;padding-bottom:32px}.hero h1{max-width:650px}.hero-figure{max-width:600px;width:100%}.hero-figure canvas{aspect-ratio:1.5}.state-grid{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0;padding-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.institution-inner,.content-grid,.content-grid.wide-left{grid-template-columns:1fr;gap:28px}.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-row{grid-template-columns:1fr}.section{padding-top:32px;padding-bottom:32px}.page-title{padding-top:28px}.side-block{max-width:700px}}
+@media(max-width:530px){.brand{font-size:17px;gap:8px}.header nav{gap:18px;font-size:13px}.head-action .button{font-size:13px;min-height:36px;padding:8px 10px}.hero h1{font-size:clamp(51px,13vw,69px)}.hero p{font-size:18px}.hero .intro{font-size:14px}.hero-figure canvas{aspect-ratio:1.2}.catalogue{grid-template-columns:1fr;gap:30px}.heading-line{align-items:flex-start}.heading-line h2{font-size:35px}.heading-line a{font-size:13px;margin-top:7px}.institution-grid{grid-template-columns:1fr}.metric{padding:15px 8px 15px 0}.metric+.metric{padding-left:12px}.metric:nth-child(3){padding-left:0}.metric strong{font-size:27px}.metric small{font-size:11px}.page-title h1{font-size:49px}.page-title p{font-size:17px}.form .two{grid-template-columns:1fr;gap:13px}.workbench{padding:17px}.batches{grid-template-columns:repeat(16,minmax(0,1fr))}.work-stats{gap:7px}.work-stats strong{font-size:27px}.ballot-row{grid-template-columns:minmax(0,1fr) 50px 24px;gap:8px}.ballot-row label{font-size:20px}.result-number strong{font-size:36px}.button-row{gap:8px}.footer{font-size:12px}.figure-caption{font-size:11px}.empty{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Institutional edition. Accent is reserved for offered capacity, returned work and decisions. */
+.header{gap:22px;padding-top:16px;padding-bottom:16px}
+.header nav{gap:clamp(12px,1.8vw,29px);font-size:15px}
+.brand{min-width:166px}
+.hero{padding-top:47px;padding-bottom:42px;gap:4.5vw;min-height:480px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.hero h1{font-size:clamp(54px,5.4vw,91px);line-height:.97;letter-spacing:-.049em;max-width:810px}
+.hero p{font-size:clamp(18px,1.55vw,24px);line-height:1.35}
+.hero .intro{font-size:17px;max-width:560px}
+.investigator-link{display:inline-block;font-size:14px;margin-top:17px;text-decoration:underline;text-underline-offset:4px}
+.hero-figure canvas[data-art=network-compact]{background:#fff;aspect-ratio:1.2}
+.figure-caption{font-size:12px;align-items:baseline}
+.figure-caption a,.metric a{text-decoration:underline;text-underline-offset:3px}
+.metric strong{font-size:clamp(25px,2.4vw,36px)}
+.catalogue-intro{margin-top:-10px;margin-bottom:25px}
+.study-card{border-top:1px solid var(--ink);padding-top:12px}
+.study-card:hover{border-color:var(--ink)}
+.study-card h3{margin:12px 0 8px}
+.study-art{aspect-ratio:1.85}
+.study-card .art-caption,.art-caption{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.35}
+.project-progress{font-size:12px;margin-top:auto;color:var(--muted);padding:9px 0 10px}
+.thin-progress{background:#e3e0d9;height:4px;margin-top:7px}
+.thin-progress i{display:block;height:100%;background:var(--orange)}
+.study-card .action{justify-content:flex-start;min-height:42px;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding-bottom:9px}
+.study-card .action:hover{color:var(--accent)}
+.study-cooperation .study-art{background:#efede6}
+.study-roads .study-art{background:#171713}
+.study-scarcity .study-art{background:#f7f5f0}
+.institution{padding-top:42px;padding-bottom:42px}
+.institution-inner{grid-template-columns:.95fr 1.45fr}
+.institution h2{font-size:clamp(39px,4vw,63px)}
+.institution-grid{gap:23px 35px}
+.institution-grid h3{font-size:25px}
+.investigator-invitation p{max-width:640px;margin:0}
+.network-register{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0 22px;flex-wrap:wrap}
+.network-register .subtle{display:inline-block}
+.network-figure{margin:0;x-overflow:hidden}
+.network-figure canvas{width:100%;height:430px;display:block;background:#fff;border:1px solid var(--line)}
+.network-figure .figure-caption{border-top:none;margin:0;padding-top:10px}
+.network-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:28px}
+.network-stats>div{padding:17px 16px 17px 0}
+.network-stats>div+div{border-left:1px solid var(--line);padding-left:22px}
+.network-stats strong{display:block;font:normal clamp(29px,3vw,47px)/1.1 var(--serif);letter-spacing:-.03em}
+.network-stats small{color:var(--muted);font-size:13px}
+.device-registration{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.device-registration a{text-decoration:underline;text-underline-offset:3px}
+.contribution-aside canvas[data-art=network-compact]{aspect-ratio:1.15;background:#fff}
+.contribution-aside .button-row{margin-top:8px}
+.publication{border-top:4px solid var(--ink);padding:24px 0 30px;margin:0 0 40px}
+.publication-head h3{font:normal clamp(30px,4vw,49px)/1 var(--serif);letter-spacing:-.025em;margin:8px 0 14px}
+.publication-head p{font-size:21px;line-height:1.38;max-width:52ch}
+.result-chart{margin:22px 0 26px;border-top:1px solid var(--line);padding:15px 0}
+.result-chart figcaption{font:12px/1.5 var(--mono);color:var(--muted);margin-bottom:17px}
+.chart-entry{margin:0 0 16px}
+.chart-entry>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:14px;margin-bottom:6px;flex-wrap:wrap}
+.chart-entry strong{font-family:var(--mono);font-size:14px;font-weight:400}
+.chart-track{height:10px;background:#e7e4de}
+.chart-track span{display:block;background:var(--ink);height:100%}
+.chart-track .red-bar{background:var(--orange)}
+.contribution-credit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--ink);margin:17px 0 20px;gap:15px}
+.contribution-credit>div{padding:15px 0}
+.contribution-credit strong{font:normal clamp(26px,3vw,44px)/1 var(--serif);display:block;letter-spacing:-.03em}
+.contribution-credit small{font-size:13px;color:var(--muted);display:block;margin-top:7px}
+.publication .button-row{margin-top:18px}
+.asset-publication .discipline{margin-bottom:7px}
+.asset-publication p{max-width:68ch}
+.methods-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.methods-list article{border-top:1px solid var(--ink);padding:11px 0}
+.methods-list h3{margin:5px 0 9px;font-size:27px}
+.methods-list a{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.finding{font:normal clamp(26px,3.15vw,43px)/1.14 var(--serif)!important;letter-spacing:-.02em}
+.method-disclosure{border-block:1px solid var(--line);margin-top:26px;padding:12px 0}
+.method-disclosure summary{cursor:pointer;margin-bottom:4px}
+.method-disclosure p{margin:12px 0}
+.ledger-totals,.ledger-value{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink)}
+.ledger-totals>div,.ledger-value>div{padding:24px 22px 24px 0;min-width:0}
+.ledger-totals>div+div,.ledger-value>div+div{border-left:1px solid var(--line);padding-left:24px}
+.ledger-totals strong{display:block;font:normal clamp(33px,5vw,64px)/1 var(--serif);letter-spacing:-.04em;margin:9px 0}
+.ledger-totals strong em{font-size:.6em;font-weight:400}
+.ledger-totals small,.ledger-value small{display:block;font-size:14px;color:var(--muted)}
+.ledger-totals span,.ledger-value span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.ledger-value{border-top:0;border-bottom-color:var(--line)}
+.ledger-value strong{font:normal clamp(29px,3.8vw,49px)/1.15 var(--serif);display:block;margin:9px 0}
+.ledger-disclosure{max-width:99ch;margin:16px 0 32px}
+.ledger-records{margin-top:28px}
+.ledger-records table td:first-child a{text-decoration:underline;text-underline-offset:3px}
+.equity-section{border-top:3px solid var(--ink);background:var(--ivory);padding:clamp(20px,4vw,44px);display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,5vw,70px);margin:34px 0}
+.equity-section h2{font:normal clamp(37px,4.1vw,61px)/1 var(--serif);letter-spacing:-.035em;margin:16px 0 15px}
+.equity-section h3{font:normal 28px/1 var(--serif);margin:0 0 18px}
+.equity-calculator label{font-size:14px;display:block;margin:14px 0 5px}
+.equity-input{display:flex;align-items:center;gap:10px}
+.equity-input input{background:white;border:1px solid #777;width:115px;min-height:46px;padding:10px 12px;color:var(--ink);font:inherit}
+.equity-result{border-top:1px solid var(--ink);margin-top:12px;padding-top:14px}
+.equity-result strong{display:block;font:normal 48px/1.1 var(--serif);color:var(--accent)}
+.equity-result span,.equity-formula{font-size:14px}
+.equity-formula{margin-top:16px}
+@media(max-width:1050px){.header nav{gap:16px;font-size:14px}.header{gap:14px}.brand{min-width:auto}.hero h1{font-size:clamp(51px,6vw,82px)}}
+@media(max-width:840px){.header nav{justify-content:flex-start;flex-wrap:wrap;overflow:visible}.hero{grid-template-columns:1fr;min-height:0;gap:18px;padding-top:35px}.hero-figure{width:100%;max-width:680px}.institution-inner{grid-template-columns:1fr}.equity-section{grid-template-columns:1fr}.network-stats{grid-template-columns:1fr 1fr}.network-stats>div:nth-child(3){border-left:0;padding-left:0}.network-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.methods-list{grid-template-columns:1fr}.ledger-totals,.ledger-value{grid-template-columns:1fr}.ledger-totals>div,.ledger-value>div{padding:15px 0}.ledger-totals>div+div,.ledger-value>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+@media(max-width:620px){.network-figure canvas{height:478px}.hero-figure canvas[data-art=network-compact]{aspect-ratio:1.12}.hero h1{font-size:clamp(51px,12.5vw,69px)}.hero .intro{font-size:16px}.network-register{align-items:flex-start}.figure-caption{flex-wrap:wrap;gap:5px}.contribution-credit{gap:9px}.contribution-credit small{font-size:12px}.asset-publication .button-row{margin-top:6px}}
+@media(max-width:530px){.header nav{gap:5px 18px;font-size:13px}.network-stats>div+div{padding-left:12px}.network-stats>div:nth-child(3){padding-left:0}.hero p{font-size:18px}.button-row .button{min-height:45px}.methods-list article{border-top:1px solid var(--line)}.chart-entry>div:first-child{gap:2px 10px}.workbench .button-row{gap:7px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a class="brand" href="#home" aria-label="The Compute Commons home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>The Compute<br>Commons</span></a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#network">Network</a><a href="#investigations">Investigations</a><a href="#assembly">Assembly</a><a href="#library">Library</a><a href="#contributions">My contributions</a><a href="#ledger">Ledger</a>
+  </nav>
+  <div class="head-action"><a id="header-connect" class="button primary compact" href="#contribute">Connect my PC</a><button id="global-stop" class="button primary compact" hidden>Stop computation</button></div>
+</header>
+<div class="live-banner" id="live-banner" hidden><span class="signal on"></span><span id="live-message"></span><a href="#contributions">View work</a></div>
+<main id="main" tabindex="-1"></main>
+<footer class="footer"><a href="#home">The Compute Commons</a><span>Local prototype · 0 remote computers</span><a href="#about">About the prototype</a></footer>
+<noscript>This prototype needs JavaScript to display research and run computation.</noscript>
+<div role="status" id="notice" aria-live="polite"></div>
+<script>/* Fixed scientific workloads. A single worker calculates and independently checks one batch at a time. */
+function commonsWorker(){
+ const SIZE=1024, ALL=65535, NEEDS=[1,1,2,2,2,3,3,3]
+ let deadline=Infinity
+ function time(){if(Date.now()>=deadline)throw new Error('time')}
+ function equal(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+ function road(m,backup){let reach=1,prev=0;while(prev!==reach){prev=reach;for(let j=0;j<16;j++)if((m|backup)>>j&1){let pair=(1<<j)|(1<<((j+1)%16));if(reach&pair)reach|=pair}}return Number(reach===ALL)}
+ function roadReference(id,protectedMask){
+   let closed=0,freeProtected=0,freeOpen=0
+   for(let j=0;j<16;j++){let protectedLink=(protectedMask>>j)&1;if(j<10){if(protectedLink)freeProtected++;else freeOpen++}else if(!protectedLink&&!(id>>(j-10)&1))closed++}
+   return closed>1?0:(closed===1?1:1+freeOpen)*(2**freeProtected)
+ }
+ function bitCount(m){let n=0;while(m){m&=m-1;n++}return n}
+ function evolveMask(mask,T){
+   const score=new Int16Array(16)
+   for(let step=0;step<5;step++){
+     for(let i=0;i<16;i++){let a=(mask>>i)&1,l=(mask>>((i+15)&15))&1,r=(mask>>((i+1)&15))&1,k=l+r;score[i]=a?3*k:2+(T-1)*k}
+     let next=0
+     for(let i=0;i<16;i++){let l=(i+15)&15,r=(i+1)&15,best=i;if(score[l]>score[best])best=l;if(score[r]>score[best])best=r;next|=((mask>>best)&1)<<i}
+     if(next===mask)break;mask=next
+   }return bitCount(mask)
+ }
+ function evolveArray(mask,T){
+   let state=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)))
+   const reward=(a,b)=>a?(b?3:0):(b?T:1)
+   for(let step=0;step<5;step++){
+     const points=state.map((v,i)=>reward(v,state[(i+15)%16])+reward(v,state[(i+1)%16]))
+     const newState=state.map((v,i)=>{const left=(i+15)%16,right=(i+1)%16;if(points[i]>=points[left]&&points[i]>=points[right])return v;return points[left]>=points[right]?state[left]:state[right]})
+     if(newState.every((v,i)=>v===state[i]))break
+     state=newState
+   }return state.filter(Boolean).length
+ }
+ function scarcityValue(mask){
+   let sum=0,efficient=true,universal=true
+   for(let j=0;j<8;j++){let a=(mask>>(2*j))&3;sum+=a;if(a>NEEDS[j])efficient=false;if(!a)universal=false}
+   if(sum!==12)return [0,0,0,0]
+   return [1,+efficient,+universal,+(efficient&&universal)]
+ }
+ function allocationReference(id){
+   const a=new Array(8),r=[0,0,0,0]
+   for(let j=5;j<8;j++)a[j]=Math.floor(id/(4**(j-5)))%4
+   function visit(k){if(k===5){
+     if(a.reduce((s,n)=>s+n,0)!==12)return
+     let e=a.every((n,i)=>n<=NEEDS[i]),u=a.every(n=>n>0)
+     r[0]++;r[1]+=+e;r[2]+=+u;r[3]+=+(e&&u);return}
+     for(let v=0;v<4;v++){a[k]=v;visit(k+1)}}
+   visit(0);return r
+ }
+ function calculate(project,id,reference=false){
+   if(!Number.isInteger(id)||id<0||id>=64)throw new Error('invalid batch')
+   const lo=id*SIZE,hi=lo+SIZE
+   if(project==='roads'){
+     if(reference)return [roadReference(id,0),roadReference(id,21845)]
+     let r=[0,0]
+     for(let m=lo;m<hi;m++){if((m&31)===0)time();r[0]+=road(m,0);r[1]+=road(m,21845)}return r
+   }
+   if(project==='cooperation'){
+     let r=[0,0,0,0],f=reference?evolveArray:evolveMask
+     for(let m=lo;m<hi;m++){if((m&15)===0)time();let low=f(m,4),high=f(m,6);r[0]+=low;r[1]+=high;r[2]+=+(low>0);r[3]+=+(high>0)}return r
+   }
+   if(project==='scarcity'){
+     if(reference){time();return allocationReference(id)}
+     let r=[0,0,0,0]
+     for(let m=lo;m<hi;m++){if((m&63)===0)time();let a=scarcityValue(m);for(let j=0;j<4;j++)r[j]+=a[j]}return r
+   }throw new Error('unknown project')
+ }
+ function knownCases(p){
+   if(p==='roads')return [road(65535,0),road(65534,0),road(65532,0)].join(',')==='1,1,0'&&roadReference(63,0)===11
+   if(p==='cooperation')return [4,6].every(t=>[0,65535,21845].every((m,i)=>evolveMask(m,t)===[0,16,0][i]&&evolveArray(m,t)===[0,16,0][i]))
+   if(p==='scarcity'){let m=[1,1,2,2,2,2,1,1].reduce((s,x,i)=>s|(x<<(i*2)),0);return equal(scarcityValue(m),[1,1,1,1])&&equal(scarcityValue(0),[0,0,0,0])&&equal(calculate(p,63),allocationReference(63))}
+   return false
+ }
+ onmessage=({data:d})=>{
+   deadline=d.deadline
+   try{time();if(d.type==='test'){postMessage({type:'test',ok:knownCases(d.project),project:d.project});return}
+     const result=calculate(d.project,d.id),expected=calculate(d.project,d.id,true)
+     time();postMessage({type:'batch',project:d.project,id:d.id,result,expected})
+   }catch(e){postMessage({type:e.message==='time'?'timeout':'error',message:e.message})}
+ }
+}
+</script>
+<script>/* Product experience: institution, recorded network, result publication and contribution ledger. */
+const RENTAL_RATE=.04937;
+const shortNames={roads:'Road networks',cooperation:'Cooperation',scarcity:'Scarcity'};
+const artCaptions={roads:'16 towns · red arcs are permanent backup roads',cooperation:'One agent compares its score with its two neighbours',scarcity:'Red units are one feasible allocation of 12 against eight stated needs'};
+function validOffer(p){return p?.connected&&p.pledge&&Date.now()<p.pledge.createdAt+p.pledge.days*86400000?p.pledge:null}
+function localNetwork(){
+ let rowsByProject=Object.fromEntries(projectKeys.map(k=>[k,readRows(k)])),records=new Map([[owner,profile]]);
+ if(shared)for(let k of keys('profile:')){let p=get(k);if(p)records.set(k.slice('profile:'.length),p)}
+ records.set(owner,profile);
+ for(let r of Object.values(rowsByProject).flat())if(!records.has(r.owner))records.set(r.owner,{connected:false})
+ let nodes=[...records].map(([id,p])=>{
+  let by=Object.fromEntries(projectKeys.map(k=>[k,rowsByProject[k].filter(r=>r.owner===id).length])),o=validOffer(p),n=Object.values(by).reduce((s,x)=>s+x,0);
+  return {id,self:id===owner,registered:Boolean(p.connected),offer:o,hours:o?round(o.daily*o.days):0,target:o?.target||null,by,batches:n,working:id===owner&&running}
+ }).filter(n=>n.self||n.registered||n.batches).sort((a,b)=>Number(b.self)-Number(a.self));
+ return {nodes,rowsByProject,registered:nodes.filter(n=>n.registered).length,total:round(nodes.reduce((s,n)=>s+n.hours,0)),batches:Object.values(rowsByProject).reduce((s,r)=>s+r.length,0),completed:projectKeys.filter(k=>rowsByProject[k].length===64).length}
+}
+function moneyUSD(x){return '$'+x.toFixed(2)}
+function offeredValue(){return moneyUSD(pledgeHours()*RENTAL_RATE)}
+function remainingOfferMs(){let p=profile.pledge;return validOffer(profile)?Math.max(0,p.daily*p.days*3600000-(p.usedMs||0)-(running?Math.max(0,performance.now()-timeStart):0)):0}
+function allElapsed(){return projectKeys.reduce((s,p)=>s+wall(p),0)}
+function tinyDollar(x){return x===0?'$0.00':x<.01?'Under $0.01':moneyUSD(x)}
+function currentStatus(){return !profile.connected?'Not registered':running?'Computing':profile.pledge?'Registered · pledge recorded':'Registered'}
+function conciseStateGrid(){return '<section class="real-state" aria-label="Recorded activity"><div class="state-grid"><div class="metric"><small>My PC</small><strong id="state-device"></strong><a class="micro" href="#network">View network</a></div><div class="metric"><small>My offer</small><strong data-stat="pledge"></strong><span class="micro">Capacity ceiling</span></div><div class="metric"><small>Cases checked</small><strong id="state-cases"></strong><span class="micro">All local sessions</span></div><div class="metric"><small>Datasets produced</small><strong id="state-assets"></strong><a class="micro" href="#library">View Library</a></div></div></section>'}
+function projectCardV2(p){
+ let s=projects[p];return '<article class="study-card study-'+p+'"><div class="discipline">'+s.field+'</div><a href="#'+projectLink(p)+'" aria-label="Inspect '+s.name+'"><canvas class="study-art" data-art="'+p+'" role="img" aria-label="'+artCaptions[p]+'"></canvas></a><div class="art-caption">'+artCaptions[p]+'</div><h3><a href="#'+projectLink(p)+'">'+s.name+'</a></h3><p>'+s.question+'</p><div class="project-progress"><span data-card-progress="'+p+'">'+readRows(p).length*CHUNK+' of 65,536 cases checked</span><div class="thin-progress" aria-hidden="true"><i data-card-bar="'+p+'" style="width:'+(readRows(p).length/64*100)+'%"></i></div></div><a class="action" href="#'+projectLink(p)+'">Read proposal</a></article>'
+}
+function catalogueV2(){return '<div class="catalogue">'+projectKeys.map(projectCardV2).join('')+'</div>'}
+function homeV2(){
+ let linked=profile.connected;
+ return '<div class="container"><section class="hero"><div><h1>What if you could fund research <em>in hours?</em></h1><p>Every idle computer holds a resource someone else may need to answer a question.</p><p class="intro">The Compute Commons proposes a way to pool that resource, choose investigations together and share what the work produces.</p><div class="button-row">'+button('Explore investigations','investigations','primary')+button(linked?'Manage my PC':'Connect my PC','contribute')+'</div><a class="investigator-link" href="#submit">Propose an investigation</a></div><figure class="hero-figure"><canvas data-art="'+(linked?'network-compact':'hero')+'" role="img" aria-label="'+(linked?'Recorded local network and investigation progress':'Illustrative pool of ten two-hour contributions')+'"></canvas><figcaption class="figure-caption">'+(linked?'<span>Recorded network on this device</span><a href="#network">Inspect network</a>':'<span>Ten people × two hours = 20 core-hours per day</span><span>Illustration</span>')+'</figcaption></figure></section></div>'+conciseStateGrid()+'<section class="container section"><div class="heading-line"><h2>Research seeking computation</h2><a href="#investigations">View all</a></div><p class="subtle catalogue-intro">Three prototype studies, each with an actual local workload.</p>'+catalogueV2()+'</section><section class="institution"><div class="institution-inner"><h2>A commons for computational resources.</h2><div class="institution-grid"><article><h3>Access</h3><p>Offer independent investigators computing time they could not otherwise afford.</p></article><article><h3>Coordination</h3><p>Divide investigations into checked units that separately controlled machines could run.</p></article><article><h3>Allocation</h3><p>Choose a study directly, or let a common pool be allocated by its contributors.</p></article><article><h3>Ownership</h3><p>Keep research assets available for reuse. Explore contributor stakes and reinvestment in future research ventures.</p></article></div></div></section><section class="container section investigator-invitation"><div class="heading-line"><h2>For investigators</h2>'+button('Draft a proposal','submit','primary')+'</div><p>Describe the question, the computation it requires and the result it would leave behind.</p></section>'
+}
+function investigationsV2(){return '<div class="container section-end">'+title('Investigations','Three proposed studies demonstrate what a Commons contribution could produce. Their investigator roles and models are illustrative.')+catalogueV2()+'<hr class="rule"><div class="button-row">'+button('Propose research','submit')+'</div><p class="subtle">These small studies can each finish on one PC. A wider trial must establish whether distributing real research workloads is advantageous.</p></div>'}
+function networkPage(){
+ return '<div class="container section-end">'+title('The computational network','Every recorded node represents a browser session or this device. Work is assigned to studies in bounded, locally checked batches.')+'<div class="network-register"><div><span class="signal '+(profile.connected?'on':'')+'"></span><strong>'+ (profile.connected?'Your PC is registered':'Register your PC to join')+'</strong> <span class="subtle">'+(profile.connected?'You control the offer and every run.':'No work begins at connection.')+'</span></div>'+button(profile.connected?'Manage offer':'Connect my PC','contribute','primary small')+'</div><figure class="network-figure"><canvas data-art="network" role="img" aria-label="Diagram of actual recorded local nodes, their allocations and the state of three studies"></canvas><figcaption class="figure-caption"><span>'+ (shared?'Same-device coordination across browser tabs':'Single-device execution')+'</span><span>Remote machines connected: 0</span></figcaption></figure><div class="network-stats" id="network-stats"></div><section class="main-block section"><div class="heading-line"><h2>Recorded nodes</h2></div><div class="table-wrap" id="node-records"></div><p class="subtle">Registration and pledged hours are saved declarations of permission. Other recorded sessions may have closed. The diagram reports actual stored work, not live online presence.</p></section><div class="button-row">'+button('Choose an investigation','investigations','primary')+button('Contribution ledger','ledger')+'</div></div>'
+}
+function drawNetwork(el,compact=false){
+ const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);
+ el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);let c=el.getContext('2d');if(!c)return;c.scale(dpr,dpr);
+ const net=localNetwork(),ink='#171713',muted='#65635d',line='#cdcac2',red='#e53c13',paper='#f5f3ee',mobile=w<620&&!compact,small=compact||w<850;
+ const F='"Franklin Gothic Medium","Segoe UI",Arial,sans-serif',S='Garamond,Georgia,serif',M='Consolas,monospace';
+ const txt=(t,x,y,sz=13,col=ink,font=F,align='left')=>{c.fillStyle=col;c.font=sz+'px '+font;c.textAlign=align;c.fillText(t,x,y);c.textAlign='left'};
+ const rect=(x,y,ww,hh,col)=>{c.fillStyle=col;c.fillRect(x,y,ww,hh)};
+ const strokeRect=(x,y,ww,hh,col)=>{c.strokeStyle=col;c.lineWidth=1;c.strokeRect(x+.5,y+.5,ww-1,hh-1)};
+ const link=(a,b,col=line,bold=false,vertical=false,dash=false)=>{c.beginPath();c.moveTo(a[0],a[1]);if(vertical){let m=(a[1]+b[1])/2;c.bezierCurveTo(a[0],m,b[0],m,b[0],b[1])}else{let m=(a[0]+b[0])/2;c.bezierCurveTo(m,a[1],m,b[1],b[0],b[1])}c.strokeStyle=col;c.lineWidth=bold?2:1;c.setLineDash(dash?[3,4]:[]);c.stroke();c.setLineDash([])};
+ const ell=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+ let visible=compact?[net.nodes[0]]:net.nodes.slice(0,mobile?2:4);
+ let extra=net.nodes.length-visible.length;
+ let left=[],right=[],hub;
+ function projectBox(p,x,y,ww,hh){
+  let n=net.rowsByProject[p].length;strokeRect(x,y,ww,hh,line);txt(shortNames[p],x+10,y+18,small?12:15);txt(n+' / 64 batches',x+10,y+35,small?10:12,muted,M);rect(x+10,y+hh-11,ww-20,4,line);if(n)rect(x+10,y+hh-11,(ww-20)*n/64,4,red);
+ }
+ function nodeBox(n,x,y,ww,hh){
+  rect(x,y,ww,hh,paper);strokeRect(x,y,ww,hh,n.self?ink:line);if(n.registered)rect(x,y,4,hh,red);
+  txt(n.self?'Your PC':'Local session '+n.id.slice(0,5),x+11,y+19,small?12:15);
+  txt(n.registered?(n.hours?n.hours+' h offered':'Registered'):'Not registered',x+11,y+36,small?11:12,muted,M);
+  if(hh>57)txt(n.batches?fmt(n.batches*CHUNK)+' cases credited':'0 cases credited',x+11,y+53,small?10:12,muted);
+ }
+ if(mobile){
+  let ww=(w-30-(visible.length-1)*8)/visible.length,nh=68;txt('RECORDED NODES',15,20,11,muted,M);
+  visible.forEach((n,i)=>left.push({n,x:15+i*(ww+8),y:33,w:ww,h:nh}));
+  hub={x:w/2-55,y:146,w:110,h:60};txt('ALLOCATION',15,132,11,muted,M);
+  let rw=w-43,rh=61;projectKeys.forEach((p,i)=>right.push({p,x:28,y:250+i*70,w:rw,h:rh}));
+  left.forEach(l=>link([l.x+l.w/2,l.y+l.h],[hub.x+hub.w/2,hub.y],l.n.offer?red:line,!!l.n.offer,true,!l.n.registered));
+  const branches=right.map(r=>({r,active:net.nodes.some(n=>n.target===r.p)})).sort((a,b)=>Number(a.active)-Number(b.active)); for(const {r,active} of branches){ c.beginPath();c.moveTo(hub.x+hub.w/2,hub.y+hub.h);c.lineTo(hub.x+hub.w/2,226);c.lineTo(15,226);c.lineTo(15,r.y+r.h/2);c.lineTo(r.x,r.y+r.h/2);c.strokeStyle=active?red:line;c.lineWidth=active?2:1;c.setLineDash(active?[]:[3,4]);c.stroke();c.setLineDash([]); }
+  left.forEach(l=>nodeBox(l.n,l.x,l.y,l.w,l.h));right.forEach(r=>projectBox(r.p,r.x,r.y,r.w,r.h));
+ }else{
+  let pad=compact?10:20,nodeW=compact?Math.max(100,w*.28):Math.min(210,w*.23),projW=compact?Math.max(118,w*.29):Math.min(230,w*.25),nh=compact?68:76,rh=compact?63:76;
+  txt(compact?'YOUR DEVICE':'RECORDED NODES',pad,23,11,muted,M);txt('INVESTIGATIONS',w-projW-pad,23,11,muted,M);
+  let gap=(h-65-visible.length*nh)/Math.max(1,visible.length+1);visible.forEach((n,i)=>left.push({n,x:pad,y:35+Math.max(5,gap)*(i+1)+nh*i,w:nodeW,h:nh}));
+  hub={x:w*.50-(compact?34:50),y:h/2-38,w:compact?68:100,h:76};
+  let pg=(h-55-3*rh)/4;projectKeys.forEach((p,i)=>right.push({p,x:w-projW-pad,y:32+pg*(i+1)+rh*i,w:projW,h:rh}));
+  left.forEach(l=>link([l.x+l.w,l.y+l.h/2],[hub.x,hub.y+hub.h/2],l.n.offer?red:line,!!l.n.offer,false,!l.n.registered));
+  right.forEach(r=>{let active=net.nodes.some(n=>n.target===r.p);link([hub.x+hub.w,hub.y+hub.h/2],[r.x,r.y+r.h/2],active?red:line,active,false,!active)});
+  left.forEach(l=>nodeBox(l.n,l.x,l.y,l.w,l.h));right.forEach(r=>projectBox(r.p,r.x,r.y,r.w,r.h));
+  if(extra)txt('+'+extra+' further recorded '+(extra===1?'session':'sessions'),pad,h-12,11,muted,M)
+ }
+ rect(hub.x,hub.y,hub.w,hub.h,ink);
+ for(let i=0;i<8;i++)rect(hub.x+hub.w*.17+i*(hub.w*.66/8),hub.y+15+Math.abs(3.5-i)*2,Math.max(2,hub.w*.035),24-Math.abs(3.5-i)*2,net.registered?red:'#b8b7b0');
+ txt('Commons',hub.x+hub.w/2,hub.y+55,compact?12:14,'#fff',F,'center');
+ if(mobile&&extra)txt('+'+extra+' more sessions in records',15,h-6,11,muted,M);
+ el.setAttribute('aria-label',net.registered+' registered local session'+(net.registered===1?'':'s')+', '+net.total+' offered core-hours, '+net.batches+' checked batches across three studies. No remote machines.');
+}
+function nodeRows(net){return '<table><thead><tr><th>Node</th><th>Registration</th><th>Pledged hours</th><th>Allocation</th><th>Cases credited</th></tr></thead><tbody>'+net.nodes.map(n=>'<tr><td>'+(n.self?'Your PC':'Session '+esc(n.id.slice(0,8)))+'</td><td>'+(n.registered?'Registered':'Not registered')+'</td><td>'+n.hours+'</td><td>'+esc(n.target?projects[n.target].name:n.offer?'Common pool':'None')+'</td><td>'+fmt(n.batches*CHUNK)+'</td></tr>').join('')+'</tbody></table>'}
+function renderNetworkState(){
+ let net=localNetwork();if($('state-device'))$('state-device').textContent=profile.connected?'Registered':'Not registered';if($('state-cases'))$('state-cases').textContent=fmt(net.batches*CHUNK);if($('state-assets'))$('state-assets').textContent=net.completed;
+ if($('network-stats'))$('network-stats').innerHTML=[['Registered local nodes',net.registered],['Pledged core-hours',net.total],['Checked cases',fmt(net.batches*CHUNK)],['Complete datasets',net.completed]].map(([k,v])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('');
+ if($('node-records'))$('node-records').innerHTML=nodeRows(net);
+ $$('canvas[data-art^="network"]').forEach(el=>drawNetwork(el,el.dataset.art==='network-compact'));
+ for(let el of $$('[data-card-progress]')){let n=net.rowsByProject[el.dataset.cardProgress].length;el.textContent=fmt(n*CHUNK)+' of '+fmt(TOTAL)+' cases checked'}
+ for(let el of $$('[data-card-bar]'))el.style.width=(net.rowsByProject[el.dataset.cardBar].length/64*100)+'%';
+}
+
+/* Scientific output: a result derived from checked records, with coverage made explicit. */
+function resultFinding(p,a,n){
+ if(!n)return ''
+ if(p==='roads')return 'With eight permanent backup roads, '+fmt(a[1])+' of '+fmt(n)+' closure patterns keep every town connected. The original road network remains connected in '+fmt(a[0])+'.';
+ if(p==='cooperation')return 'With the reward for defection set to 4, '+fmt(a[2])+' of '+fmt(n)+' initial worlds retain cooperation after five rounds. At reward 6, '+fmt(a[3])+' worlds retain it.';
+ return 'Among the '+fmt(a[0])+' feasible ways to allocate the twelve units, '+fmt(a[3])+' satisfy both requirements: every household receives something and no household receives more than its stated need.';
+}
+function reusePrompt(p){
+ return {roads:'A planner could reuse the counts to compare the proportion of closure patterns that split the network.',cooperation:'A researcher could compare the proportion of worlds retaining cooperation under each reward without rerunning the five rounds.',scarcity:'A researcher could calculate how frequently the two objectives coincide among feasible allocations.'}[p]
+}
+function resultChart(p,a,n){
+ if(!n)return '';
+ let entries,den,cap,display;
+ if(p==='roads'){entries=[['Original road network',a[0]],['Permanent backups',a[1]]];den=Math.max(1,a[0],a[1]);cap='Connected configurations · bars scaled to the largest result';display=v=>fmt(v)+' of '+fmt(n)}
+ else if(p==='cooperation'){entries=[['Defection reward 4',a[0]],['Defection reward 6',a[1]]];den=n*16;cap='Mean final cooperation · percentage of agents';display=v=>(v/den*100).toFixed(2)+'%'}
+ else{entries=[['No allocation above need',a[1]],['Every household receives a unit',a[2]],['Both requirements',a[3]]];den=Math.max(1,a[0]);cap='Share of '+fmt(a[0])+' feasible allocations';display=v=>fmt(v)+' ('+(a[0]?(100*v/a[0]).toFixed(2):'0.00')+'%)'}
+ return '<figure class="result-chart"><figcaption>'+cap+'</figcaption>'+entries.map(([label,v],i)=>'<div class="chart-entry"><div><span>'+label+'</span><strong>'+display(v)+'</strong></div><div class="chart-track" aria-hidden="true"><span class="'+(i===entries.length-1?'red-bar':'')+'" style="width:'+(100*v/den).toFixed(5)+'%"></span></div></div>').join('')+'</figure>'
+}
+function contributionStory(p,rows,mine){
+ if(!rows.length)return '';
+ let complete=rows.length===64,n=rows.length*CHUNK,a=aggregate(p,rows),own=mine.length*CHUNK;
+ return '<section class="publication"><div class="publication-head"><div class="discipline">'+(complete?'Research asset complete':'Checked partial result')+'</div><h3>'+projects[p].name+'</h3><p>'+esc(resultFinding(p,a,n))+'</p></div>'+resultChart(p,a,n)+'<div class="contribution-credit"><div><strong>'+fmt(own)+'</strong><small>cases you checked</small></div><div><strong>'+ (100*mine.length/64).toFixed(1)+'%</strong><small>of the planned workload</small></div><div><strong>'+fmt(n)+'</strong><small>cases checked in this study</small></div></div><p>'+esc(complete?reusePrompt(p):'This partial record reflects only the batches returned so far. Complete the remaining work before drawing a conclusion over all cases.')+'</p><div class="button-row">'+(complete?button('Open the research asset','asset-'+p,'primary'):button('Inspect partial record','asset-'+p))+'<button class="button small" data-story-receipt="'+p+'" '+(!mine.length?'disabled':'')+'>Save my contribution</button>'+button('View ledger','ledger','small')+'</div></section>'
+}
+function refreshStory(p,rows,mine,done,active){
+ if(!$('completion'))return;
+ let el=$('completion'),key=p+':'+rows.length+':'+mine.length+':'+active;
+ if(el.dataset.key!==key){el.dataset.key=key;el.innerHTML=active?'':contributionStory(p,rows,mine);el.querySelectorAll('[data-story-receipt]').forEach(b=>b.onclick=()=>downloadReceipt(p))}
+ // Completion is a publication state. Retain the receipt and records, retire execution controls.
+ ['run-limit-label','consent-line','start','pause','stop'].forEach(id=>{if($(id))$(id).hidden=done});
+ if($('result-link'))$('result-link').innerHTML='';
+}
+function historyV2(){
+ let output=projectKeys.map(p=>{let rows=ownRows(readRows(p)),m=getMeta(p);if(!rows.length&&!m.excluded.length)return '';return '<div class="asset-row"><div><h3>'+projects[p].name+'</h3><p>'+fmt(rows.length*CHUNK)+' accepted cases · '+asTime(m.elapsedMs)+' elapsed</p><p class="subtle">'+m.excluded.length+' excluded returns · '+(readRows(p).length===64?'Asset complete':'Study still open')+'</p></div><div class="button-row"><button class="button small" data-export="'+p+'">Receipt</button>'+button('Research record','asset-'+p,'small')+'</div></div>'}).join('');
+ return output||'<p class="subtle">Checked work and receipts will appear here when a run returns results.</p>'
+}
+function contributionsV2(){
+ let a=profile.pledge,p=activeTarget();
+ return '<div class="container section-end">'+title('My contributions','Your offers, checked work and the scientific records they produce.')+'<div class="content-grid wide-left"><div><div class="main-block"><h2>Current offer</h2>'+(a?'<dl class="data-list"><div><dt>Device</dt><dd><span class="signal '+(profile.connected?'on':'')+'"></span>'+(profile.connected?'Registered locally':'Disconnected')+'</dd></div><div><dt>Pledged capacity</dt><dd>'+pledgeHours()+' core-hours</dd></div><div><dt>Allocation</dt><dd>'+(a.mode==='pool'?'Common pool':'Direct')+'</dd></div><div><dt>Study</dt><dd>'+esc(p?projects[p].name:'Awaiting ballot outcome')+'</dd></div></dl><div class="button-row">'+button('Edit offer','contribute')+(!p?button('Go to Assembly','assembly','primary'):'')+'<button id="withdraw" class="button">Withdraw</button></div>':'<div class="empty"><h2>No current offer</h2><p>Register a PC and choose a study to contribute.</p><div class="button-row">'+button('Connect my PC','contribute','primary')+button('Investigations','investigations')+'</div></div>')+'</div>'+(p?workBench(p):'')+'<section class="main-block"><h2>Contribution history</h2><div id="history">'+historyV2()+'</div></section></div><aside class="side-block contribution-aside"><h2>Your place in the Commons</h2><canvas data-art="network-compact" role="img" aria-label="Your current registration and study progress"></canvas><div class="button-row">'+button('Inspect network','network','small')+'</div><hr class="rule"><h2>Contribution ledger</h2><dl class="data-list"><div><dt>Offered capacity</dt><dd data-stat="pledge"></dd></div><div><dt>Cases you checked</dt><dd id="sidebar-cases">'+fmt(totals().own*CHUNK)+'</dd></div><div><dt>Nominal rental comparison</dt><dd>'+offeredValue()+'</dd></div></dl><p class="subtle">Pledges are ceilings. Actual elapsed run time is recorded separately. No ownership rights or payments have been granted.</p>'+button('Inspect ledger','ledger','primary')+'</aside></div></div>'
+}
+function libraryV2(){
+ let completed=projectKeys.filter(p=>readRows(p).length===64);
+ return '<div class="container section-end">'+title('The Commons Library','Research records produced by this local Commons. The data remain useful after a machine stops.')+'<div class="content-grid"><section class="main-block"><h2>Completed research</h2>'+(completed.length?completed.map(p=>{let rows=readRows(p),a=aggregate(p,rows);return '<article class="asset-row asset-publication"><div><div class="discipline">'+projects[p].field+'</div><h3>'+projects[p].name+'</h3><p>'+esc(resultFinding(p,a,TOTAL))+'</p><p class="subtle">'+fmt(TOTAL)+' checked cases · '+fmt(ownRows(rows).length*CHUNK)+' yours</p></div><div class="button-row">'+button('Open record','asset-'+p,'small')+'</div></article>'}).join(''):'<div class="empty"><h2>No completed research yet</h2><p>Completed studies will be published here once their batches have passed the local checks.</p><div class="button-row">'+button('Explore investigations','investigations','primary')+'</div></div>')+'</section><aside class="side-block"><h2>Reuse a record</h2><p>Load a JSON dataset or receipt from the Commons to calculate a secondary statistic using the saved results.</p><label for="import-file">Choose JSON record</label><input type="file" accept=".json,application/json" id="import-file" style="max-width:100%;margin-top:10px"><div id="import-result" role="status">'+(imported?imported.html:'')+'</div><p class="subtle">Imported data are structurally checked, unauthenticated and receive no credit.</p></aside></div><hr class="rule"><section class="main-block"><h2>Methods and assumptions</h2><div class="methods-list">'+projectKeys.map(p=>'<article><h3>'+projects[p].name+'</h3><p>'+projects[p].efficiency+'</p><a href="#'+projectLink(p)+'">Read method</a></article>').join('')+'</div></section></div>'
+}
+function assetV2(p){
+ let rows=readRows(p),a=aggregate(p,rows),s=projects[p],n=rows.length*CHUNK;
+ return '<div class="container section-end">'+title(s.name,'Research record','Library')+'<div class="content-grid wide-left"><section class="main-block"><div class="discipline">'+(rows.length===64?'Complete local dataset':'Partial local dataset')+'</div>'+(n?'<h2 class="finding">'+esc(resultFinding(p,a,n))+'</h2>'+resultChart(p,a,n):'<p>No returned work yet.</p>')+'<h2>Reuse this dataset</h2><p>'+reusePrompt(p)+'</p><button class="button primary" id="analyse" '+(!rows.length?'disabled':'')+'>Calculate secondary statistic</button><div id="secondary" role="status" class="note" hidden></div><details class="method-disclosure"><summary>Scientific method and limitations</summary><p>'+s.method+'</p><p>'+s.limit+'</p></details><div class="button-row"><button class="button" data-dataset="'+p+'" '+(!rows.length?'disabled':'')+'>Download dataset JSON</button>'+button('Library','library')+'</div></section><aside class="side-block"><canvas data-art="'+p+'" role="img" aria-label="'+artCaptions[p]+'"></canvas><div class="art-caption">'+artCaptions[p]+'</div><dl class="data-list"><div><dt>Checked cases</dt><dd>'+fmt(n)+' of '+fmt(TOTAL)+'</dd></div><div><dt>Your checked cases</dt><dd>'+fmt(ownRows(rows).length*CHUNK)+'</dd></div><div><dt>Local contributors</dt><dd>'+new Set(rows.map(r=>r.owner)).size+'</dd></div></dl><p class="subtle">Counts agree with a separate reference calculation. Independent review and authenticated identity are pending.</p></aside></div></div>'
+}
+function ledgerBody(){
+ let rowsBy=Object.fromEntries(projectKeys.map(p=>[p,ownRows(readRows(p))])),used=allElapsed(),amount=pledgeHours();
+ let available=validOffer(profile)?remainingOfferMs()/3600000:0;
+ return '<div class="ledger-totals"><div><small>Recorded offered capacity</small><strong>'+amount+' <em>h</em></strong><span>'+(validOffer(profile)?available.toFixed(3)+' h wall-time allowance remaining':'No active time allowance')+'</span></div><div><small>Elapsed time in runs</small><strong>'+asTime(used)+'</strong><span>Browser wall time including checks</span></div><div><small>Your checked cases</small><strong>'+fmt(Object.values(rowsBy).reduce((s,r)=>s+r.length*CHUNK,0))+'</strong><span>Across separate workloads</span></div></div><div class="ledger-value"><div><small>Rental equivalent of current offer</small><strong>'+offeredValue()+'</strong><span>'+amount+' h × $0.04937/h</span></div><div><small>Elapsed-time rental comparison</small><strong>'+tinyDollar(used/3600000*RENTAL_RATE)+'</strong><span>'+asTime(used)+' × hourly rate</span></div><div><small>Economic rights issued</small><strong>None</strong><span>Future mechanism under consideration</span></div></div><p class="subtle ledger-disclosure">Illustrative Fargate reference from the pitch: $0.04937 per vCPU-hour with 2 GB memory. Equal time on different CPUs may produce different work. Elapsed browser time is not measured CPU usage; neither rental figure is payment, revenue or a market valuation.</p><section class="main-block ledger-records"><h2>Verified local contribution records</h2><div class="table-wrap"><table><thead><tr><th>Investigation</th><th>Your cases</th><th>Study coverage</th><th>Elapsed</th><th>Receipt</th></tr></thead><tbody>'+projectKeys.map(p=>{let r=rowsBy[p],m=getMeta(p);return '<tr><td><a href="#asset-'+p+'">'+projects[p].name+'</a></td><td>'+fmt(r.length*CHUNK)+'</td><td>'+readRows(p).length+' / 64 batches</td><td>'+asTime(wall(p))+'</td><td><button class="button small" data-export="'+p+'" '+(!r.length&&!m.excluded.length?'disabled':'')+'>Save</button></td></tr>'}).join('')+'</tbody></table></div><p class="subtle">Cases from different investigations are recorded separately. They are not interchangeable credits for future ownership.</p></section>'
+}
+function ledgerPage(){
+ let complete=projectKeys.filter(p=>readRows(p).length===64);
+ return '<div class="container section-end">'+title('Contribution ledger','Account for capacity offered, useful work returned and the prospective economic participation it could enable.')+'<div id="ledger-body">'+ledgerBody()+'</div><section class="equity-section"><div class="equity-copy"><div class="discipline">Hypothetical only</div><h2>Could a contribution confer a stake?</h2><p>Suppose a research venture voluntarily reserves an agreed portion for its contributors. A distribution rule could allocate that reserve in proportion to verified work within a comparable investigation.</p><p class="subtle">The Commons has not adopted such a rule. Valuation, eligibility, legal structure, comparability, rights and reinvestment remain unresolved. Nothing in this illustration creates an entitlement.</p></div><div class="equity-calculator"><h3>Explore the arithmetic</h3>'+(complete.length?'<label for="equity-study">Completed study</label><select class="select" id="equity-study">'+complete.map(p=>'<option value="'+p+'">'+projects[p].name+'</option>').join('')+'</select>':'<p class="subtle">No completed dataset yet. The example uses 10 of 100 comparable units.</p>')+'<label for="equity-reserve">Hypothetical share reserved for contributors</label><div class="equity-input"><input id="equity-reserve" type="number" min="0" max="100" step=".25" value="1"><span>% of a venture</span></div><div id="equity-out" role="status"></div></div></section><div class="button-row">'+button('My contributions','contributions','primary')+button('Library','library')+'</div></div>'
+}
+function updateEquity(){
+ let el=$('equity-out');if(!el)return;
+ let p=$('equity-study')?.value,reserve=Number($('equity-reserve').value);
+ if(!Number.isFinite(reserve)||reserve<0||reserve>100||$('equity-reserve').value===''){el.textContent='Enter a hypothetical reserve from 0 to 100%.';return}
+ let total=p?readRows(p).length:100,mine=p?ownRows(readRows(p)).length:10,ratio=total?mine/total:0;
+ el.innerHTML='<div class="equity-formula">'+mine+' of '+total+' '+(p?'checked batches':'illustrative units')+' · '+(ratio*100).toFixed(2)+'% of the reserve</div><div class="equity-result"><strong>'+(reserve*ratio).toLocaleString('en-US',{maximumFractionDigits:4})+'%</strong><span>hypothetical share of venture</span></div><p class="subtle">'+reserve.toLocaleString('en-US')+'% × '+mine+'/'+total+' · Illustrative proportional arithmetic</p>';
+}
+function bindExperience(){
+ if($('equity-reserve'))$('equity-reserve').oninput=updateEquity;
+ if($('equity-study'))$('equity-study').onchange=updateEquity;updateEquity()
+}
+function updateExperience(){
+ renderNetworkState();if($('sidebar-cases'))$('sidebar-cases').textContent=fmt(totals().own*CHUNK);
+ if($('ledger-body')){let item=$('ledger-body'),key=JSON.stringify([totals().rows,totals().own,allElapsed(),pledgeHours(),running]);if(item.dataset.key!==key){item.dataset.key=key;item.innerHTML=ledgerBody();item.querySelectorAll('[data-export]').forEach(e=>e.onclick=()=>downloadReceipt(e.dataset.export))}}
+}
+
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)], fmt=n=>Number(n).toLocaleString('en-US'), round=n=>Math.round(n*100)/100;
+const version='commons-3.0', prefix='cc-product-v3:', projectKeys=['roads','cooperation','scarcity'], BATCHES=64, CHUNK=1024, TOTAL=BATCHES*CHUNK;
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let persistent=true,sessionOK=true;
+try{localStorage.setItem(prefix+'probe','1');localStorage.removeItem(prefix+'probe')}catch{persistent=false}
+try{sessionStorage.setItem(prefix+'probe','1');sessionStorage.removeItem(prefix+'probe')}catch{sessionOK=false}
+const mem=new Map();
+function get(k){try{return persistent?JSON.parse(localStorage.getItem(prefix+k)||'null'):mem.get(k)??null}catch{return null}}
+function put(k,v){try{if(persistent)localStorage.setItem(prefix+k,JSON.stringify(v));else mem.set(k,v);return true}catch{try{for(let name of Object.keys(localStorage))if(name.startsWith(prefix))mem.set(name.slice(prefix.length),JSON.parse(localStorage.getItem(name)||'null'))}catch{}persistent=false;mem.set(k,v);return false}}
+function keys(k){if(persistent)return Object.keys(localStorage).filter(x=>x.startsWith(prefix+k)).map(x=>x.slice(prefix.length));return [...mem.keys()].filter(x=>x.startsWith(k))}
+let owner=sessionOK?sessionStorage.getItem(prefix+'owner'):null;if(!owner){owner=uid();if(sessionOK)sessionStorage.setItem(prefix+'owner',owner)}
+const shared=Boolean(persistent&&/^https?:$/.test(location.protocol)&&['localhost','127.0.0.1'].includes(location.hostname)&&navigator.locks);
+if(!shared&&persistent){owner=get('offline-owner')||uid();put('offline-owner',owner)}
+let scope=shared?'local-shared':owner;
+const projects={
+ roads:{name:'When roads fail',field:'Network science',question:'How much redundancy keeps a network connected when roads close?',desc:'Examine every open-or-closed pattern on a ring of sixteen towns. Compare the original roads with eight permanent backup links.',investigator:'A network scientist',motivation:'A road network can be connected on a normal day and still be vulnerable to the loss of a few links.',method:'The worker traverses open roads from one town and records whether all sixteen towns are reachable. It repeats the test with permanent backups on alternate links. A separate counting rule checks each batch.',output:'A catalogue of connectivity counts across 64 ranges of road-closure patterns.',limit:'The hypothetical backups never fail. Patterns have equal weight; this does not model traffic or actual closure risk.',efficiency:'A ring tolerates no more than one missing link. The closed-form rule gives 17 connected patterns, or 2,304 when eight links have permanent backups. Enumeration is a transparent test of batching and verification.',labels:['Connected, original','Connected, with backups'],keys:2},
+ cooperation:{name:'The evolution of cooperation',field:'Computational social science',question:'When can cooperation survive amongst self-interested neighbours?',desc:'Explore every initial arrangement of 16 agents on a ring. Compare two reward structures over five rounds of local imitation.',investigator:'A computational social scientist',motivation:'A group may start with the same proportion of cooperators and behave differently depending on who sits next to whom and the rewards for defection.',method:'Each agent cooperates or defects and plays its two neighbours. Mutual cooperation gives 3 each, mutual defection 1, exploitation gives the defector 4 or 6 and the cooperator 0. Each round copies the highest-scoring choice among self and neighbours, keeping self on ties and preferring left if both neighbours tie above self. For five rounds, compare both payoff settings from all 65,536 initial states. A separate array implementation checks the bit-based worker.',output:'Per-batch final cooperation totals and counts of initial worlds retaining any cooperators, under both payoff settings.',limit:'This is a deterministic toy model with a ring interaction graph and equal weighting of initial states. It does not explain real societies.',efficiency:'State symmetry or cached trajectories may reduce the search. This small exhaustive test provides a transparent reference dataset. It is not evidence that distribution is needed.',labels:['Cooperator slots, reward 4','Cooperator slots, reward 6','Worlds retaining cooperation, reward 4','Worlds retaining cooperation, reward 6'],keys:4},
+ scarcity:{name:'The geography of scarcity',field:'Computational economics',question:'Can a limited resource protect basic access without being wasted?',desc:'Distribute twelve units among eight households with different needs. Count how many possible allocations satisfy both fairness and efficiency criteria.',investigator:'A computational economist',motivation:'When a resource is scarce, a rule that prioritises total use may leave some households with nothing. Can these two objectives coexist?',method:'Needs are [1, 1, 2, 2, 2, 3, 3, 3]. Each household can receive 0–3 units. Among all 65,536 patterns, retain allocations summing to 12. Count those with no units above individual need, those giving every household at least one unit, and their intersection. An independent recursive enumeration verifies each batch.',output:'Counts of feasible allocations, those meeting each objective, and those meeting both.',limit:'Equal weighting of feasible allocations is a mathematical convention. It is not a model of real household welfare or the best policy.',efficiency:'Dynamic programming or a generating function can count these categories more efficiently. The exact small dataset demonstrates the scientific transaction.',labels:['Feasible allocations','No units above need','Every household gets a unit','Both objectives'],keys:4}
+};
+const defaults={connected:false,daily:2,days:7,mode:'direct',target:'roads',pledge:null,batteryAvoid:false};
+let profile={...defaults,...(get('profile:'+owner)||{})}, battery=null, batterySupported=false, batteryKnown=false;
+let drafts=get('drafts:'+owner)||[], imported=null, route='home', status='Ready. No work has started.';
+let running=false,worker=null,epoch=0,deadline=0,timer=null,runStart=0,timeStart=0,runStudy=null,runProject=null,assigned=null,lockRelease=null,retry=null,stopReason='',checksPassed=false;
+let noticeTimer=null;
+function notify(s){const n=$('notice');n.textContent=s;n.className='toast';n.style='position:fixed;bottom:20px;right:20px;max-width:min(410px,90vw);z-index:5';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{n.textContent='';n.className='';n.style=''},4200)}
+function saveProfile(){put('profile:'+owner,profile)}
+function studyKey(p){return 'study:'+scope+':'+p}
+function getStudy(p){return get(studyKey(p))||'initial'}
+function rowKey(p,study,id){return 'batch:'+scope+':'+p+':'+study+':'+id}
+function metaKey(p,study){return 'meta:'+scope+':'+p+':'+study+':'+owner}
+function blankMeta(){return {elapsedMs:0,excluded:[],known:false}}
+function getMeta(p,study=getStudy(p)){return {...blankMeta(),...(get(metaKey(p,study))||{})}}
+function resultShape(p,r){return Array.isArray(r)&&r.length===projects[p].keys&&r.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(p==='cooperation'&&i<2?CHUNK*16:CHUNK))}
+function rowValid(p,r,id){return r&&r.version===version&&r.project===p&&r.id===id&&typeof r.owner==='string'&&resultShape(p,r.result)}
+function readRows(p,study=getStudy(p)){const rows=[];for(let id=0;id<BATCHES;id++){let r=get(rowKey(p,study,id));if(rowValid(p,r,id))rows.push(r)}return rows}
+function ownRows(rows){return rows.filter(r=>r.owner===owner)}
+function aggregate(p,rows){return rows.reduce((a,r)=>a.map((x,i)=>x+r.result[i]),Array(projects[p].keys).fill(0))}
+function totals(){let rows=projectKeys.flatMap(p=>readRows(p));return {rows:rows.length,own:ownRows(rows).length,assets:projectKeys.filter(p=>readRows(p).length===BATCHES).length,sessions:new Set(rows.map(r=>r.owner)).size}}
+function pledgeHours(){let p=profile.pledge;return p?round(p.daily*p.days):0}
+function activeTarget(){return profile.pledge?.target||null}
+function wall(p,study=getStudy(p)){return getMeta(p,study).elapsedMs+(running&&runProject===p&&runStudy===study?Math.max(0,performance.now()-timeStart):0)}
+function asTime(ms){return ms<1000?Math.round(ms)+' ms':(ms/1000).toFixed(2)+' s'}
+function ballotData(){let a=Object.fromEntries(projectKeys.map(p=>[p,0]));let voteKeys=keys('vote:'+scope+':');for(let k of voteKeys){let p=get(k);if(p in projects)a[p]++}let max=Math.max(...Object.values(a));let leaders=projectKeys.filter(p=>a[p]===max);return {a,total:Object.values(a).reduce((s,n)=>s+n,0),winner:max&&leaders.length===1?leaders[0]:null}}
+const voteKey='vote:'+scope+':'+owner;
+function offerTotals(){let records=shared?keys('profile:').map(k=>get(k)):[profile];let offers=records.filter(p=>p?.connected&&p.pledge&&Date.now()<p.pledge.createdAt+p.pledge.days*86400000).map(p=>p.pledge);let sum=list=>round(list.reduce((n,p)=>n+p.daily*p.days,0));return {count:offers.length,total:sum(offers),pool:sum(offers.filter(p=>p.mode==='pool')),unassigned:sum(offers.filter(p=>p.mode==='pool'&&!p.target)),allocated:sum(offers.filter(p=>p.target))}}
+function projectState(p){let n=readRows(p).length;return n===64?'Complete':n?'In progress locally':'Ready for local trial'}
+const button=(text,href,cls='')=>'<a class="button '+cls+'" href="#'+href+'">'+text+'</a>';
+const projectLink=p=>'study-'+p;
+function title(t,copy,crumb=''){return '<div class="page-title">'+(crumb?'<a class="breadcrumb" href="#'+(crumb==='Library'?'library':'investigations')+'"> '+crumb+'</a>':'')+'<h1>'+t+'</h1>'+(copy?'<p>'+copy+'</p>':'')+'</div>'}
+function timeStrip(h){return '<div class="time-strip" aria-hidden="true">'+Array.from({length:48},(_,i)=>'<i class="'+(i>=44-Math.round(h*2)&&i<44?'offered':'')+'"></i>').join('')+'</div><div class="time-label"><span>00:00</span><span>12:00</span><span>24:00</span></div>'}
+function detail(p){let s=projects[p];return '<div class="container section-end">'+title(s.name,s.question,'All investigations')+'<div class="content-grid"><article class="main-block"><div class="discipline">'+s.field+'</div><h2>Research question</h2><p>'+s.motivation+'</p><p class="subtle">Proposed investigator: '+s.investigator+'. This is an illustrative project, not an enrolled team.</p><h3>Computational method</h3><p>'+s.method+'</p><h3>Research output</h3><p>'+s.output+'</p><h3>Computational necessity</h3><p>'+s.efficiency+'</p><h3>Scientific boundary</h3><p>'+s.limit+'</p></article><aside class="side-block"><canvas data-art="'+p+'" role="img" aria-label="'+artCaptions[p]+'"></canvas><div class="art-caption">'+artCaptions[p]+'</div><div class="rule"></div><div class="num-label">Research progress</div><div class="large-number" data-project-count="'+p+'">'+readRows(p).length+' / 64</div><p class="subtle">Checked batches · 1,024 cases each</p><dl class="data-list"><div><dt>Input space</dt><dd>65,536 cases</dd></div><div><dt>Worker requirement</dt><dd>One CPU worker</dd></div><div><dt>Maximum session</dt><dd>60 seconds, adjustable</dd></div><div><dt>Output</dt><dd>Checked JSON records</dd></div></dl><button class="button primary" data-back="'+p+'">Back this study </button>'+(readRows(p).length===64?button('Inspect result','asset-'+p,''):'' )+'<p class="subtle">A small workload may finish early. Only completed work receives credit.</p></aside></div></div>'}
+function connection(){let p=profile;let amount=p.pledge;let batteryText=!batteryKnown?'Power status unavailable in this browser.':battery.charging?'Power source reports charging.':'Device reports battery power.';return '<div class="container section-end">'+title('Contribute computation','Register a device and decide how much time to offer.')+'<div class="steps"><span class="'+(!p.connected?'current':'')+'">1. Device</span><span class="'+(p.connected?'current':'')+'">2. Offer capacity</span><span>3. Authorise a run</span></div><div class="content-grid wide-left"><div><section class="main-block"><h2>Your computer</h2><dl class="data-list"><div><dt>Connection</dt><dd><span class="signal '+(p.connected?'on':'')+'"></span>'+(p.connected?'Registered locally':'Not connected')+'</dd></div><div><dt>Reported logical processors</dt><dd>'+esc(navigator.hardwareConcurrency||'Unknown')+'</dd></div><div><dt>Worker limit for prototype</dt><dd>One, regardless of processor count</dd></div><div><dt>Power</dt><dd>'+esc(batteryText)+'</dd></div></dl><p class="subtle">Registration is local. Your browser receives a fixed task only when you consent to a run.</p>'+(p.connected?'<div class="button-row"><button class="button small" id="disconnect">Disconnect PC</button>'+button('Inspect network','network','small')+'</div>':'<button class="button primary" id="connect">Connect this PC</button>')+'</section><hr class="rule"><section class="main-block"><h2>Set the offer</h2><form id="pledge-form" class="form"><fieldset '+(!p.connected?'disabled':'')+'><div class="form two"><div class="form-group"><label for="hours">Hours per day</label><input id="hours" type="range" min=".25" max="6" step=".25" value="'+p.daily+'"><output for="hours" id="hours-out">'+p.daily+' h</output></div><div class="form-group"><label for="days">Number of days</label><select id="days">'+[1,3,7,14,30].map(d=>'<option '+(p.days===d?'selected':'')+' value="'+d+'">'+d+' '+(d===1?'day':'days')+'</option>').join('')+'</select></div></div><p class="subtle">No background schedule is created. Authorise each run separately.</p><hr class="rule"><h3 style="font:600 16px var(--sans);margin:18px 0 10px">Allocation</h3><div class="stack"><label class="option"><input type="radio" name="allocation" value="direct" '+(p.mode==='direct'?'checked':'')+'><div><strong>Direct contribution</strong><span>Choose a specific investigation.</span></div></label><div class="form-group" id="target-wrap"><label for="target">Investigation</label><select id="target">'+projectKeys.map(k=>'<option value="'+k+'" '+(p.target===k?'selected':'')+'>'+projects[k].name+'</option>').join('')+'</select></div><label class="option"><input type="radio" name="allocation" value="pool" '+(p.mode==='pool'?'checked':'')+'><div><strong>Common pool</strong><span>Let a local ballot decide the study. You explicitly approve the outcome.</span></div></label></div><div style="margin-top:20px"><label class="check-line"><input type="checkbox" id="battery" '+(p.batteryAvoid?'checked':'')+' '+(!batteryKnown?'disabled':'')+'><span>Run only while charging '+(!batteryKnown?'(unavailable in this browser)':'')+'</span></label><label class="check-line" style="margin-top:13px"><input type="checkbox" id="offer-confirm" required><span>I can withdraw this pledge at any time. It is a maximum permission for the prototype and carries no ownership or payment rights.</span></label></div><div class="button-row"><button class="button primary" type="submit">'+(amount?'Update pledge':'Pledge this time')+' </button></div></fieldset></form></section></div><aside class="pledge-summary"><div class="num-label">Your proposed contribution</div><div class="large-number" id="pledge-preview">'+round(p.daily*p.days)+'</div><div>core-hours, nominal ceiling</div><div id="time-preview">'+timeStrip(p.daily)+'</div><p class="subtle" id="pledge-math">'+p.daily+' hours × '+p.days+' days × one core</p><dl class="data-list"><div><dt>Illustrative cloud equivalent</dt><dd id="rental-preview">$'+(p.daily*p.days*.04937).toFixed(2)+'</dd></div><div><dt>Your checked batches</dt><dd data-stat="ownbatches"></dd></div></dl><p class="subtle">Illustrative AWS Fargate rate from our pitch, $0.04937 per vCPU-hour including 2 GB of memory. Equal time does not imply equal useful work. This is not a payment or valuation.</p>'+(p.connected?'<div class="device-registration"><span class="signal on"></span>PC registered locally. <a href="#network">Inspect the recorded network</a></div>':'')+(amount?'<div class="note"><b>Current offer:</b> '+pledgeHours()+' core-hours<br>'+esc(amount.target?projects[amount.target].name:'Awaiting common-pool allocation')+'</div><div class="button-row">'+button('My contribution','contributions','primary')+'<button class="button" id="withdraw">Withdraw pledge</button></div>':'<p class="note">No pledge has been made yet.</p>')+'</aside></div></div>'}
+function assembly(){let v=ballotData(),current=get(voteKey),pledge=profile.pledge,offers=offerTotals();return '<div class="container section-end">'+title('The Assembly','Allocate common-pool offers by local ballot.')+'<div class="content-grid"><section class="main-block"><h2>Choose a study</h2><p>One local session, one ballot.</p><form id="vote-form">'+projectKeys.map(p=>'<div class="ballot-row"><label><input type="radio" name="vote" required value="'+p+'" '+(current===p?'checked':'')+'>'+projects[p].name+'</label><div class="vote-bar" aria-hidden="true"><i style="width:'+(v.total?100*v.a[p]/v.total:0)+'%"></i></div><span class="count">'+v.a[p]+'</span></div>').join('')+'<div class="button-row"><button class="button primary" type="submit">'+(current?'Update my ballot':'Cast my ballot')+'</button>'+(current?'<button type="button" class="button" id="unvote">Withdraw ballot</button>':'')+'</div></form><p class="subtle">'+v.total+' local '+(v.total===1?'ballot':'ballots')+'. '+(shared?'Shared across tabs on this browser.':'Recorded only in this browser session.')+' Local demonstration of the allocation rule. No authenticated electorate or quorum.</p></section><aside class="pledge-summary"><div class="num-label">Recorded common-pool offers</div><div class="large-number" style="margin:10px 0">'+offers.pool+'</div><p>nominal core-hours</p><dl class="data-list"><div><dt>Awaiting allocation</dt><dd>'+offers.unassigned+' h</dd></div><div><dt>All recorded offers</dt><dd>'+offers.total+' h</dd></div></dl><p class="subtle">Pledges stored locally. They are not a measure of active processors or online participants.</p><hr class="rule"><div class="num-label">Local ballot outcome</div><h2 style="font:normal 38px/1.1 var(--serif);margin:12px 0">'+(v.winner?projects[v.winner].name:v.total?'Tie · no allocation':'Awaiting ballots')+'</h2><p>'+(v.winner?'The local tally has a unique leader. A common-pool pledge can be directed there only with your approval.':'No study is assigned by the common pool until the ballot has a unique leader.')+'</p>'+(pledge?.mode==='pool'&&v.winner?'<button class="button primary" id="adopt">Approve this allocation </button>':button('Make a common-pool offer','contribute'))+'<p class="subtle">Direct contributions are voluntary and unaffected by the outcome. No actual remote participants are shown.</p></aside></div></div>'}
+
+function workBench(p){
+  let rows=readRows(p),mine=ownRows(rows),done=rows.length===64,can=profile.connected&&profile.pledge&&activeTarget()===p,meta=getMeta(p);
+  return '<section class="workbench"><div class="num-label">'+projects[p].field+'</div><h2>'+projects[p].name+'</h2><p>'+projects[p].question+'</p><div class="work-stats"><div><strong id="accepted">'+rows.length+' / 64</strong><small>Checked batches</small></div><div><strong id="my-work">'+mine.length+'</strong><small>Your accepted batches</small></div><div><strong id="active-time">'+asTime(wall(p))+'</strong><small>Your elapsed run time</small></div></div><div id="batch-grid" class="batches" aria-label="Batch completion map"></div><div class="legend"><span><i class="mine"></i> Yours</span><span><i class="other"></i> Other local sessions</span><span><i></i> Outstanding</span><span><i class="assigned"></i> Assigned</span></div><div id="work-status" class="status-box" role="status">'+esc(status)+'</div><p id="run-limit-label" class="subtle">Limit per run: <select class="select" style="width:auto;min-height:36px;padding:5px 8px" aria-label="Time limit" id="limit"><option value="5">5 seconds</option><option value="15" selected>15 seconds</option><option value="60">60 seconds</option></select></p><label class="check-line" id="consent-line"><input type="checkbox" id="consent" autocomplete="off"><span>Authorise one browser worker for this study until completion or the chosen time limit. Computation consumes power. The worker stops when you pause, stop, withdraw, or close this page. No automatic restart.</span></label><div class="button-row"><button class="button primary" id="start" disabled>'+(rows.length?'Resume work':'Start computation')+'</button><button id="pause" class="button" '+(!running?'disabled':'')+'>Pause</button><button id="stop" class="button" '+(!running?'disabled':'')+'>Stop</button><button id="save-receipt" class="button" '+(!mine.length?'disabled':'')+'>Export my receipt</button></div><p class="subtle" id="work-check">'+(meta.known?'Known examples passed. ':'')+'Every accepted batch agrees with a separate reference calculation. Browser elapsed time includes verification and overhead.</p><details><summary>Inspect the batch records</summary><div class="table-wrap" id="records"></div></details><div id="result-link">'+(done?button('Open research asset','asset-'+p,'primary'):'')+'</div>'+(!can?'<p class="note">Connect your PC and make a pledge to this investigation before starting.</p>':'')+'</section><div id="completion"></div>'
+}
+function summaries(p,a,n=TOTAL){
+ if(p==='roads')return [['Connected patterns, original',fmt(a[0])],['Connected patterns, backup network',fmt(a[1])]]
+ if(p==='cooperation')return [['Final cooperation, temptation 4',(100*a[0]/(n*16)).toFixed(2)+'%'],['Final cooperation, temptation 6',(100*a[1]/(n*16)).toFixed(2)+'%']]
+ return [['Feasible allocations',fmt(a[0])],['Meet both objectives',fmt(a[3])]]
+}
+function analysisText(p,a,n=TOTAL){
+ if(p==='roads')return 'In equally weighted patterns, '+(100*(n-a[0])/n).toFixed(3)+'% split the original network, compared with '+(100*(n-a[1])/n).toFixed(3)+'% with backups. The difference is '+(100*(a[1]-a[0])/n).toFixed(3)+' percentage points.'
+ if(p==='cooperation')return 'After five rounds, '+fmt(a[2])+' of '+fmt(n)+' initial worlds retain at least one cooperator at temptation 4, and '+fmt(a[3])+' do so at temptation 6. The average final cooperation changes by '+(100*(a[1]-a[0])/(16*n)).toFixed(2)+' percentage points.'
+ return 'Of the '+fmt(a[0])+' feasible allocations, '+fmt(a[1])+' avoid allocating above need and '+fmt(a[2])+' give every household at least one unit. '+fmt(a[3])+' satisfy both. '+(a[0]?(100*a[3]/a[0]).toFixed(2)+'% of feasible allocations satisfy both objectives.':'No feasible allocations in this record.')
+}
+function submitResearch(){return '<div class="container section-end">'+title('Propose an investigation','Describe an investigation and the resources it needs.')+'<div class="content-grid"><section class="main-block"><form class="form" id="proposal-form"><div class="form-group"><label for="research-title">Title</label><input type="text" id="research-title" required maxlength="100" placeholder="A title people can understand"></div><div class="form-group"><label for="researcher">Investigator or team (optional)</label><input type="text" id="researcher" maxlength="100" placeholder="Name or research group"></div><div class="form-group"><label for="question">Scientific question and significance</label><textarea id="question" required maxlength="3000"></textarea></div><div class="form two"><div class="form-group"><label for="estimate">Estimated CPU-core hours</label><input type="number" min=".01" step=".01" max="1000000" required id="estimate"></div><div class="form-group"><label for="resource">Resource type</label><select id="resource"><option>CPU</option><option>GPU (future)</option><option>Other (future)</option></select></div></div><div class="form-group"><label for="method">Method, partitioning and verification</label><textarea id="method" required maxlength="4000"></textarea></div><div class="form-group"><label for="outputs">Expected output and reuse terms</label><textarea id="outputs" required maxlength="3000"></textarea></div><button class="button primary" type="submit">Save proposal draft</button></form></section><aside class="side-block"><h2>Before allocation</h2><ol><li>Check whether the computation is necessary.</li><li>Benchmark efficient methods and local execution.</li><li>Establish feasibility, permission and verification.</li><li>Disclose expected outputs and terms of access.</li></ol><p class="note">Drafts stay in this browser. Review and execution approval would come later.</p><h3>Saved drafts</h3><div id="drafts">'+draftList()+'</div></aside></div></div>'}
+function draftList(){return drafts.length?drafts.map(d=>'<div class="asset-row"><div><strong>'+esc(d.title)+'</strong><p class="subtle">'+esc(d.estimate)+' core-hours · Draft, awaiting review</p></div><button data-draft="'+esc(d.id)+'" class="button small">Export</button></div>').join(''):'<p class="subtle">No local drafts yet.</p>'}
+function about(){return '<div class="container section-end">'+title('An experiment in scientific patronage','The Commons is an institution under development. This prototype lets you experience a small, working part of it.')+'<div class="content-grid"><section class="main-block"><h2>Current implementation</h2><p>Choose among three synthetic research proposals, connect this browser, pledge time, make a local ballot, authorise one worker, verify batch output and reuse a checked dataset. The coordinator stops when work finishes. No compute is wasted to fill an hours target.</p><h2>Local coordination</h2><p>'+(shared?'You are using localhost with browser locks. Separate tabs in this browser profile can share batches. Each tab must authorise work.':'You are using single-device mode. Use one open copy of the offline file. To test shared batches, serve this file from localhost and open separate tabs in one browser profile.')+'</p><p>No remote computers are connected. A connection is permission within this browser only. Any arithmetic about larger networks is illustrative.</p><h2>The proposed trial</h2><p>GENESIS-001 proposes ten independently owned machines offering up to two core-hours daily for seven days. It tests participation, distribution, verification and the cost of coordination. Contributor equity and reinvestment remain prospective institutional designs.</p></section><aside class="side-block"><h2>Control and privacy</h2><p>All data stays on this device. Records persist where browser storage is available. Clearing site data removes saved work. Receipts are local evidence and not cryptographic proof or financial entitlements.</p><p>Computation is bounded by one worker and the selected wall-clock time. Actual CPU time and device energy are unmeasured. Device power detection may be unavailable.</p><div class="note">'+(persistent?'Storage available.':'Storage unavailable. Data is in temporary memory.')+'</div></aside></div></div>'}
+
+function canvasArt(el,kind){
+ if(kind.startsWith('network'))return drawNetwork(el,kind==='network-compact');
+ let w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ let dpr=Math.min(devicePixelRatio||1,2);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+ let c=el.getContext('2d');if(!c)return;c.scale(dpr,dpr);let sx=w/600,sy=h/(kind==='hero'?500:324);c.scale(sx,sy);
+ const ink='#171713',red='#e53c13',mut='#817e75',paper='#f5f3ee';
+ const line=(x,y,x2,y2,col=ink,lw=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=lw;c.stroke()};
+ const box=(x,y,bw,bh,col=ink)=>{c.fillStyle=col;c.fillRect(x,y,bw,bh)};
+ const circ=(x,y,r,col=ink)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()};
+ const txt=(s,x,y,size=14,col=ink,font='Consolas')=>{c.fillStyle=col;c.font=size+'px '+font;c.fillText(s,x,y)};
+ const ring=(x,y,r,backup)=>{let point=(i,r0=r)=>[x+Math.cos(i*Math.PI/8)*r0,y+Math.sin(i*Math.PI/8)*r0];for(let i=0;i<16;i++){let a=point(i),b=point(i+1);line(...a,...b,ink,1.7);if(backup&&i%2===0){let t=point(i+.5,r*1.32);c.beginPath();c.moveTo(...a);c.quadraticCurveTo(...t,...b);c.strokeStyle=red;c.lineWidth=3;c.stroke()}}for(let i=0;i<16;i++)circ(...point(i),4.2)}
+ if(kind==='hero'){
+   txt('ONE DAY',30,27,14);txt('COMMON POOL',405,27,14)
+   for(let j=0;j<10;j++){let y=56+j*34;for(let i=0;i<24;i++){box(31+i*6.3,y+(i===20||i===21?0:7),3.9,i===20||i===21?24:10,i===20||i===21?red:ink)}c.beginPath();c.moveTo(194,y+12);c.bezierCurveTo(276,y+12,310,216,373,216);c.strokeStyle=ink;c.lineWidth=1;c.stroke()}
+   box(370,200,12,33,red);line(382,216,409,216,ink,1.5);txt('20',407,223,95,ink,'Garamond');txt('core-hours',410,253,27,ink,'Garamond');txt('per day',410,276,19,mut,'Garamond');line(30,410,568,410,ink);txt('10 people',30,443,17,ink);txt('2 hours each',30,467,17,red);txt('One shared decision',316,443,18,ink)
+
+ }else if(kind==='roads'){
+   box(0,0,600,324,ink);const white='#f7f5ef',r=110,x=300,y=141;
+   let point=(i,rad=r)=>[x+Math.cos(i*Math.PI/8)*rad,y+Math.sin(i*Math.PI/8)*rad]
+   for(let i=0;i<16;i++){let a=point(i),b=point(i+1);line(...a,...b,white,2);if(i%2===0){let t=point(i+.5,r*1.44);c.beginPath();c.moveTo(...a);c.quadraticCurveTo(...t,...b);c.strokeStyle=red;c.lineWidth=4;c.stroke()}}
+   for(let i=0;i<16;i++)circ(...point(i),5.2,white)
+   txt('16 towns',32,38,17,white);txt('8 backups',456,38,17,red)
+   line(35,290,72,290,white,2);txt('Original road',86,296,17,white);line(321,290,358,290,red,4);txt('Permanent backup',374,296,17,white)
+ }else if(kind==='cooperation'){
+   box(0,0,600,324,'#efede6');txt('A local decision',38,42,20,ink,'Garamond');txt('C = cooperate   D = defect',38,70,15,mut);
+   for(let j=0;j<16;j++){let x=34+j*34;box(x,92,27,25,(j===4||j===6||j===9||j===10||j===14)?red:ink)}
+   const cx=[153,300,447];line(cx[0],178,cx[1],178,mut,1.8);line(cx[1],178,cx[2],178,mut,1.8)
+   for(let j=0;j<3;j++){box(cx[j]-27,151,54,54,j===1?ink:red);txt(j===1?'D':'C',cx[j]-7,185,22,'#fff')}
+   c.strokeStyle=ink;c.lineWidth=1;c.strokeRect(259,137,82,82)
+   txt('Two encounters',38,252,16,ink);txt('4 + 4 = 8',38,282,26,ink,'Garamond');txt('6 + 6 = 12',340,282,26,ink,'Garamond');
+ }else if(kind==='scarcity'){
+   box(0,0,600,324,'#f7f5f0');let needs=[1,1,2,2,2,3,3,3],arr=[1,1,2,2,2,2,1,1];
+   txt('12 units distributed',36,38,21,ink,'Garamond');
+   for(let j=0;j<8;j++){let x=37+j*67;for(let k=0;k<needs[j];k++){c.strokeStyle=mut;c.lineWidth=1;c.strokeRect(x,230-k*49,45,38);if(k<arr[j])box(x+2,232-k*49,41,34,red)}txt('H'+(j+1),x+7,289,17,mut)}
+   line(32,273,575,273,ink,1);txt('Units allocated',36,69,15,red);txt('Unmet need: outline',341,69,15,mut)
+
+ }
+}
+function redraw(){ $$('canvas[data-art]').forEach(c=>canvasArt(c,c.dataset.art)) }
+function refreshLive(){
+ let t=totals(),stat={device:profile.connected?'Connected':'Not connected',pledge:pledgeHours()+' core-hours',batches:fmt(t.rows),assets:t.assets+' '+(t.assets===1?'dataset':'datasets'),ownbatches:fmt(t.own)};
+ $$('[data-stat]').forEach(e=>e.textContent=stat[e.dataset.stat]??'');
+ $$('[data-project-state]').forEach(e=>e.textContent=projectState(e.dataset.projectState));
+ $$('[data-project-count]').forEach(e=>e.textContent=readRows(e.dataset.projectCount).length+' / 64');
+ $('header-connect').hidden=running;$('global-stop').hidden=!running;$('live-banner').hidden=!running;
+ $('header-connect').textContent=profile.connected?'My PC':'Connect my PC';
+ if(running)$('live-message').textContent='Running '+projects[runProject].name+' locally';
+ updateWork();if($('history')&&!running){$('history').innerHTML=historyV2();$('history').querySelectorAll('[data-export]').forEach(e=>e.onclick=()=>downloadReceipt(e.dataset.export))}updateExperience()
+}
+function updateWork(){
+ if(!$('batch-grid'))return;
+ let p=activeTarget();if(!p)return;
+ let rows=readRows(p),mine=ownRows(rows),found=new Map(rows.map(r=>[r.id,r])),m=getMeta(p),done=rows.length===64,active=running&&runProject===p;
+ $('accepted').textContent=rows.length+' / 64';$('my-work').textContent=mine.length;$('active-time').textContent=asTime(wall(p));$('batch-grid').innerHTML=Array.from({length:64},(_,i)=>'<i title="Batch '+i+': '+(found.has(i)?'checked':assigned===i&&active?'assigned':'outstanding')+'" class="'+(found.has(i)?found.get(i).owner===owner?'mine':'other':assigned===i&&active?'assigned':'')+'"></i>').join('');
+ let consent=$('consent'),can=profile.connected&&!!profile.pledge&&activeTarget()===p;consent.disabled=active||done||!can;$('limit').disabled=active||done||!can;
+ $('start').disabled=!can||active||done||!consent.checked;$('start').textContent=done?'Complete':rows.length?'Resume computation':'Start computation';$('pause').disabled=$('stop').disabled=!active;$('save-receipt').disabled=active||(!mine.length&&!m.excluded.length);
+ $('work-status').textContent=done?'All 64 batches checked. The research asset is ready.':active?(assigned===null?'Checking known cases or waiting for available work…':'Running and checking batch '+(assigned+1)+' of 64…'):status;
+ $('work-check').textContent=(m.known||checksPassed?'Known examples passed. ':'')+m.excluded.length+' excluded returns. Every accepted batch is checked against a separate reference. Elapsed time includes browser overhead.';
+ $('records').innerHTML='<table><thead><tr><th>Batch ID</th><th>Contributor</th><th>Result counts</th><th>Status</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+String(r.id).padStart(2,'0')+'</td><td>'+(r.owner===owner?'You':'Local session '+esc(r.owner.slice(0,6)))+'</td><td>'+r.result.map(fmt).join(', ')+'</td><td>Accepted</td></tr>').join('')+m.excluded.map(r=>'<tr><td>'+esc(r.id??'—')+'</td><td>You</td><td>'+esc((r.result||[]).join(', '))+'</td><td>'+esc(r.reason)+'</td></tr>').join('')+'</tbody></table>';
+ refreshStory(p,rows,mine,done,active);
+}
+function render(){
+ route=location.hash.slice(1)||'home';let html='',p;
+ if(route==='home')html=homeV2();else if(route==='investigations')html=investigationsV2();else if(route==='network')html=networkPage();else if(route==='ledger')html=ledgerPage();else if(route==='contribute')html=connection();else if(route==='assembly')html=assembly();else if(route==='contributions')html=contributionsV2();else if(route==='library')html=libraryV2();else if(route==='submit')html=submitResearch();else if(route==='about')html=about();
+ else if(route.startsWith('study-')&&(p=route.slice(6)) in projects)html=detail(p);else if(route.startsWith('asset-')&&(p=route.slice(6)) in projects)html=assetV2(p);else{route='home';html=homeV2()}
+ $('main').innerHTML=html;
+ $$('nav a').forEach(e=>{let match=e.hash==='#'+route||(route.startsWith('study-')&&e.hash==='#investigations')||(route.startsWith('asset-')&&e.hash==='#library');if(match)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
+ bind();bindExperience();refreshLive();requestAnimationFrame(redraw)
+}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+function bind(){
+ $$('[data-back]').forEach(e=>e.onclick=()=>{if(running)finish('Paused before changing allocation.');profile.target=e.dataset.back;profile.mode='direct';saveProfile();go('contribute')});
+ $$('[data-export]').forEach(e=>e.onclick=()=>downloadReceipt(e.dataset.export));
+ $$('[data-dataset]').forEach(e=>e.onclick=()=>downloadDataset(e.dataset.dataset));
+ $$('[data-draft]').forEach(e=>e.onclick=()=>{let d=drafts.find(x=>x.id===e.dataset.draft);if(d)download(d,'Commons-proposal-'+d.id.slice(0,8)+'.json')});
+ if($('connect'))$('connect').onclick=()=>{profile.connected=true;saveProfile();notify('Your PC is now registered in the local network.');render()};
+ if($('disconnect'))$('disconnect').onclick=()=>{if(running)finish('PC disconnected.');profile.connected=false;profile.pledge=null;saveProfile();notify('PC disconnected and pledge withdrawn.');render()};
+ if($('withdraw'))$('withdraw').onclick=()=>{if(running)finish('Pledge withdrawn.');profile.pledge=null;saveProfile();notify('Pledge withdrawn. Checked records retained.');render()};
+ if($('pledge-form')){
+  const preview=()=>{let h=+$('hours').value,d=+$('days').value,m=document.querySelector('input[name=allocation]:checked')?.value||'direct';$('hours-out').textContent=h+' h';$('pledge-preview').textContent=round(h*d);$('time-preview').innerHTML=timeStrip(h);$('pledge-math').textContent=h+' hours × '+d+' days × one core';$('rental-preview').textContent='$'+(h*d*.04937).toFixed(2);$('target-wrap').hidden=m!=='direct'};
+  $('pledge-form').addEventListener('input',preview);preview();
+  $('pledge-form').onsubmit=e=>{e.preventDefault();if(!profile.connected||!$('offer-confirm').checked)return;let daily=+$('hours').value,days=+$('days').value,mode=document.querySelector('input[name=allocation]:checked')?.value,target=$('target').value;
+    if(!Number.isFinite(daily)||daily<.25||daily>6||![1,3,7,14,30].includes(days)||!['direct','pool'].includes(mode)||!(target in projects))return notify('Choose valid offer limits.');
+    if(running)finish('Previous run paused.');profile={...profile,daily,days,mode,target,batteryAvoid:batteryKnown&&$('battery').checked,pledge:{id:uid(),daily,days,mode,target:mode==='direct'?target:null,createdAt:Date.now(),usedMs:0,dayUse:{}}};saveProfile();status='Offer recorded. Authorise a run below.';notify('Offer recorded in the ledger.');go(mode==='pool'?'assembly':'contributions')};
+ }
+ if($('vote-form'))$('vote-form').onsubmit=e=>{e.preventDefault();let val=document.querySelector('input[name=vote]:checked')?.value;if(!(val in projects))return;put(voteKey,val);notify('Local ballot recorded.');render()};
+ if($('unvote'))$('unvote').onclick=()=>{put(voteKey,null);notify('Local ballot withdrawn.');render()};
+ if($('adopt'))$('adopt').onclick=()=>{let v=ballotData();if(profile.pledge?.mode!=='pool'||!v.winner)return notify('No unique local outcome.');if(running)finish('Paused before allocation change.');profile.pledge.target=v.winner;saveProfile();status='Local ballot allocation accepted. Authorise a run below.';go('contributions')};
+ if($('consent'))$('consent').onchange=updateWork;
+ if($('start'))$('start').onclick=startRun;
+ if($('pause'))$('pause').onclick=()=>finish('Paused. Checked work saved. Reconfirm consent to resume.');
+ if($('stop'))$('stop').onclick=()=>finish('Stopped. Checked results retained.');
+ if($('save-receipt'))$('save-receipt').onclick=()=>downloadReceipt(activeTarget());
+ if($('analyse'))$('analyse').onclick=()=>{let p=route.slice(6),rows=readRows(p),a=aggregate(p,rows);$('secondary').hidden=false;$('secondary').textContent=(rows.length<64?'Partial coverage. ':'')+analysisText(p,a,rows.length*CHUNK)};
+ if($('proposal-form'))$('proposal-form').onsubmit=e=>{e.preventDefault();let d={version,kind:'draft-proposal',id:uid(),title:$('research-title').value.trim(),investigator:$('researcher').value.trim(),question:$('question').value.trim(),estimate:+$('estimate').value,resource:$('resource').value,method:$('method').value.trim(),outputs:$('outputs').value.trim(),status:'local draft awaiting review'};if(!d.title||!d.question||!d.method||!d.outputs||!(d.estimate>0))return notify('Complete the required fields.');drafts.push(d);put('drafts:'+owner,drafts);notify('Draft saved locally. Nothing submitted externally.');render()};
+ if($('import-file'))$('import-file').onchange=importResource;
+}
+function syncTime(){
+ if(!running||!timeStart||!runProject)return;
+ let delta=Math.max(0,performance.now()-timeStart),m=getMeta(runProject,runStudy);m.elapsedMs+=delta;put(metaKey(runProject,runStudy),m);
+ let pledge=profile.pledge;if(pledge){let day=Math.max(0,Math.floor((Date.now()-pledge.createdAt)/86400000));pledge.dayUse??={};pledge.usedMs=(pledge.usedMs||0)+delta;pledge.dayUse[day]=(pledge.dayUse[day]||0)+delta;saveProfile()}timeStart=performance.now()
+}
+function finish(msg){
+ if(!running)return;syncTime();running=false;epoch++;clearTimeout(timer);clearTimeout(retry);if(worker)worker.terminate();worker=null;if(lockRelease)lockRelease();lockRelease=null;assigned=null;timeStart=0;status=msg;checksPassed=false;if($('consent'))$('consent').checked=false;refreshLive();if(route==='library'||route.startsWith('asset-'))render()
+}
+function startRun(){
+ let p=activeTarget(),pledge=profile.pledge;
+ if(running||!profile.connected||!pledge||!p||!$('consent')?.checked)return;
+ if(profile.batteryAvoid&&(!batteryKnown||!battery.charging)){status='Charging-only is enabled. Connect power or change your device preference.';updateWork();return}
+ let day=Math.floor((Date.now()-pledge.createdAt)/86400000);
+ let cap=Math.min((+$('limit').value||15)*1000,60000,pledge.daily*3600000-(pledge.dayUse?.[day]||0),pledge.daily*pledge.days*3600000-(pledge.usedMs||0));
+ if(day<0||day>=pledge.days||cap<=0){status='This offer has expired or reached its ceiling. Update your pledge to proceed.';updateWork();return}
+ if(readRows(p).length===64)return;
+ running=true;let e=++epoch;runProject=p;runStudy=getStudy(p);timeStart=performance.now();runStart=timeStart;deadline=Date.now()+cap;assigned=null;checksPassed=false;status='Checking known cases…';
+ let url=URL.createObjectURL(new Blob(['('+commonsWorker.toString()+')()'],{type:'text/javascript'}));
+ try{worker=new Worker(url)}catch{URL.revokeObjectURL(url);finish('This browser cannot create a worker. Open the downloaded HTML in Chrome.');return}finally{URL.revokeObjectURL(url)}
+ timer=setTimeout(()=>finish('Time limit reached. Checked work saved.'),cap);
+ worker.onerror=()=>finish('Worker failed. Checked work was saved.');
+ worker.onmessage=({data:d})=>{
+  if(!running||e!==epoch)return;
+  if(d.type==='test'){if(d.project!==p||d.ok!==true)return exclude({id:null,result:[]},'Known-answer test failed');let m=getMeta(p,runStudy);m.known=true;put(metaKey(p,runStudy),m);checksPassed=true;nextBatch(e);return}
+  if(d.type==='timeout')return finish('Time limit reached. Unfinished batch receives no credit.');
+  if(d.type==='error')return finish('Worker stopped: '+d.message);
+  if(d.type!=='batch')return exclude(d,'Disputed response');
+  if(d.id!==assigned){return exclude(d,'Rejected unexpected or duplicate ID')}
+  if(d.project!==p||!resultShape(p,d.result)||!resultShape(p,d.expected)||JSON.stringify(d.result)!==JSON.stringify(d.expected))return exclude(d,'Disputed count');
+  if(rowValid(p,get(rowKey(p,runStudy,d.id)),d.id)){let m=getMeta(p,runStudy);m.excluded.push({id:d.id,result:d.result,reason:'Rejected duplicate'});put(metaKey(p,runStudy),m);releaseBatch();nextBatch(e);return}
+  let r={version,project:p,study:runStudy,id:d.id,owner,offer:{id:profile.pledge.id,mode:profile.pledge.mode,daily:profile.pledge.daily,days:profile.pledge.days,target:profile.pledge.target},result:d.result,verification:'reference match'};
+  if(!put(rowKey(p,runStudy,d.id),r)&&shared){finish('Storage failed. Shared execution stopped.');return}
+  syncTime();releaseBatch();if(readRows(p,runStudy).length===64){finish('All batches checked. Your contribution is part of a completed asset.');notify('Investigation complete. Research asset available in the Library.')}else nextBatch(e)
+ };
+ refreshLive();worker.postMessage({type:'test',project:p,deadline})
+}
+function exclude(d,reason){let m=getMeta(runProject,runStudy);m.excluded.push({id:d.id,result:Array.isArray(d.result)?d.result.slice(0,6):[],reason});put(metaKey(runProject,runStudy),m);finish(reason+'. No credit recorded for that return.')}
+function releaseBatch(){if(lockRelease)lockRelease();lockRelease=null;assigned=null}
+function dispatch(id,e){if(!running||epoch!==e)return;assigned=id;worker.postMessage({type:'batch',project:runProject,id,deadline});refreshLive()}
+async function nextBatch(e){
+ if(!running||epoch!==e||!worker)return;
+ if(Date.now()>=deadline)return finish('Time limit reached. Checked work saved.');
+ let p=runProject,s=runStudy;if(readRows(p,s).length===64)return finish('All batches checked. Asset available.');
+ for(let id=0;id<64;id++){
+  if(rowValid(p,get(rowKey(p,s,id)),id))continue;
+  if(!shared)return dispatch(id,e);
+  let acquired=await new Promise(resolve=>{navigator.locks.request(prefix+rowKey(p,s,id),{ifAvailable:true},lock=>{
+    if(!lock||!running||epoch!==e||rowValid(p,get(rowKey(p,s,id)),id)){resolve(false);return}
+    return new Promise(release=>{lockRelease=release;dispatch(id,e);resolve(true)})
+  }).catch(()=>resolve(false))});
+  if(acquired||epoch!==e)return
+ }
+ retry=setTimeout(()=>nextBatch(e),25)
+}
+function download(data,filename){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function dataset(p){let rows=readRows(p),s=getStudy(p);return {version,kind:'dataset',study:s,project:p,workload:projects[p].name,patternsPerBatch:CHUNK,plannedCases:TOTAL,acceptedBatches:rows.length,verification:rows.length===64?'complete local':'partial local',configuration:projects[p].method,aggregate:rows,summary:aggregate(p,rows)}}
+function downloadDataset(p){if(!p||!readRows(p).length)return;download(dataset(p),'Commons-'+p+'-dataset.json')}
+function downloadReceipt(p){if(!p||!(p in projects))return;let data=dataset(p),mine=ownRows(data.aggregate),m=getMeta(p);if(!mine.length&&!m.excluded.length)return;download({...data,kind:'contribution-receipt',owner,offers:mine.map(r=>r.offer).filter(Boolean).filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i),activeElapsedMs:Math.round(m.elapsedMs),completedBatchIds:mine.map(r=>r.id),acceptedUnits:mine.length,returned:mine,excluded:m.excluded,knownAnswerTests:m.known,rights:'No payment or equity'},'Commons-'+p+'-receipt.json')}
+async function importResource(e){let out=$('import-result');try{let f=e.target.files[0];if(!f||f.size>1500000)throw 0;let d=JSON.parse(await f.text()),p=d.project,r=d.aggregate;if(d.version!==version||!(p in projects)||!Array.isArray(r)||!r.length||r.length>64||new Set(r.map(x=>x.id)).size!==r.length||!r.every(x=>Number.isInteger(x.id)&&x.id>=0&&x.id<64&&rowValid(p,x,x.id)))throw 0;let a=aggregate(p,r),n=r.length*CHUNK;imported={html:'<div class="note"><b>Imported: '+esc(projects[p].name)+'</b><p>Unauthenticated '+(r.length===64?'complete':'partial')+' record. '+esc(analysisText(p,a,n))+'</p></div>'};out.innerHTML=imported.html}catch{imported=null;out.textContent='Could not read this record. Check the version, batch identifiers and result fields.'}}
+$('global-stop').onclick=()=>finish('Stopped. Checked results retained.');
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('main').focus({preventScroll:true})});
+window.addEventListener('resize',()=>requestAnimationFrame(redraw));
+let storageRefresh=null;window.addEventListener('storage',e=>{if(shared&&e.key?.startsWith(prefix)){if(storageRefresh)return;storageRefresh=setTimeout(()=>{storageRefresh=null;if(route==='assembly'){if(e.key.includes('vote:')||e.key.includes('profile:'))render();else refreshLive()}else refreshLive()},45)}});
+window.addEventListener('pagehide',()=>{if(running)finish('Page closed. Checked results retained.')});
+if(navigator.getBattery)navigator.getBattery().then(b=>{battery=b;batteryKnown=true;battery.addEventListener('chargingchange',()=>{if(running&&profile.batteryAvoid&&!battery.charging)finish('Stopped because the device is on battery.');if(route==='contribute')notify(battery.charging?'Power source reports charging.':'Device reports battery power.')})}).catch(()=>{});
+render();setInterval(()=>{if(running){let e=$('active-time');if(e)e.textContent=asTime(wall(runProject,runStudy))}},200);
+
+
+
+
+</script>
+</body></html>
