@@ -1,0 +1,54 @@
+/* One quiet edge of paper interrupts the architectural entrance. */
+.opening{position:relative}
+.deck-tab{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:38px;min-height:187px;padding:13px 7px 15px;background:#f5f3ee;border:1px solid #aeaaa0;border-right:0;box-shadow:-3px 0 11px rgba(0,0,0,.19);color:#151513;text-decoration:none;transition:background-color .16s,color .16s;z-index:2}
+.deck-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px/1.1 var(--sans);letter-spacing:.055em;white-space:nowrap}
+.deck-tab i{width:13px;height:13px;background:linear-gradient(135deg,#aaa69d 0%,#f9f8f5 48%,#e53c13 50%,#be3213 100%);clip-path:polygon(0 0,100% 0,100% 100%)}
+.deck-tab:hover,.deck-tab:focus-visible{background:var(--threshold-action);color:#fff;border-color:var(--threshold-action);text-decoration:none}
+body.deck-open{overflow:hidden}
+#deck-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#151513;color:#fff;overflow:hidden}
+#deck-dialog::backdrop{background:#151513}
+.deck-viewer{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:17px;padding:20px clamp(22px,4.3vw,70px) 24px;position:relative}
+.deck-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:13px;border-bottom:1px solid #62615c}
+.deck-kicker{display:block;color:#d5d3cb;font:500 11px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}
+.deck-header h2{font:400 clamp(25px,3vw,37px)/1.1 var(--serif);margin:0}
+.deck-header-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.deck-header-actions a{font:600 13px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;color:#fff}
+.deck-header-actions a:hover{color:#ff9d83}
+.deck-header-actions button,.deck-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid #8c8a82;color:#fff;font:600 13px/1.3 var(--sans);min-height:42px;padding:9px 15px;cursor:pointer;white-space:nowrap}
+.deck-header-actions button:hover,.deck-controls button:not(:disabled):hover,.deck-controls button:focus-visible,.deck-header-actions button:focus-visible{background:#be3213;border-color:#be3213}
+.deck-header-actions button span{font-size:20px;line-height:1}
+.deck-stage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;position:relative}
+.deck-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 5px 35px #0009;user-select:none}
+.deck-stage.is-zoomed{display:block;overflow:auto;overscroll-behavior:contain}
+.deck-stage.is-zoomed img{max-width:none;max-height:none;width:max(130%,1120px);height:auto;margin:auto;}
+.deck-controls{display:grid;grid-template-columns:1fr minmax(100px,220px) 1fr auto;gap:13px;align-items:center;max-width:720px;width:100%;margin:0 auto}
+.deck-controls button:disabled{opacity:.38;cursor:default}
+.deck-controls button[aria-pressed=true]{border-color:#e53c13;color:#ffb29e}
+.deck-page-state{text-align:center;font:600 13px/1.4 var(--sans);letter-spacing:.05em;min-width:0}
+.deck-page-state progress{width:100%;height:3px;border:0;border-radius:0;appearance:none;display:block;margin-top:7px;background:#5c5b55}
+.deck-page-state progress::-webkit-progress-bar{background:#5c5b55}
+.deck-page-state progress::-webkit-progress-value{background:#e53c13}
+.deck-page-state progress::-moz-progress-bar{background:#e53c13}
+.deck-viewer :focus-visible{outline:2px solid #ff9d83;outline-offset:4px}
+/* The sheet is a clone of the exact opening view; a diagonal fold reveals the paper underneath. */
+.peel-sheet{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;background:#30302e url('assets/threshold.webp') center center/cover no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:paper-peel .65s cubic-bezier(.5,.04,.2,1) forwards;}
+.peel-sheet .opening{min-height:100%;height:100%;}
+.peel-curl{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;background:linear-gradient(135deg,#f7f6f2 0%,#c3c0b8 48%,#676560 63%,#f5f3ee 85%);clip-path:polygon(100% 0,100% 0,100% 0);animation:paper-curl .65s cubic-bezier(.5,.04,.2,1) forwards}
+@keyframes paper-peel{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}27%{clip-path:polygon(0 0,70% 0,100% 46%,100% 100%,0 100%)}68%{clip-path:polygon(0 0,5% 0,45% 100%,0 100%)}100%{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:.2}}
+@keyframes paper-curl{0%{opacity:0;clip-path:polygon(100% 0,100% 0,100% 0)}27%{opacity:1;clip-path:polygon(70% 0,100% 46%,63% 39%)}68%{opacity:1;clip-path:polygon(5% 0,45% 100%,0 77%)}100%{opacity:0;clip-path:polygon(0 0,0 100%,0 100%)}}
+@media(max-width:740px){
+ .deck-tab{width:30px;top:99px;transform:none;min-height:146px;padding:10px 5px;gap:9px}
+ .deck-tab span{font-size:10px;letter-spacing:.025em}
+ .deck-tab i{width:10px;height:10px}
+ .deck-viewer{gap:13px;padding:16px 12px 20px}
+ .deck-header{padding-bottom:11px;align-items:flex-start;gap:8px}
+ .deck-header h2{font-size:24px}
+ .deck-header-actions{gap:8px;max-width:134px}
+ .deck-header-actions a{font-size:11px}
+ .deck-header-actions button,.deck-controls button{font-size:12px;min-height:42px;padding:8px 10px}
+ .deck-header-actions button{padding:4px 10px;min-height:34px}
+ .deck-controls{gap:8px;grid-template-columns:1fr minmax(72px,1fr) 1fr auto}
+ .deck-page-state{font-size:12px}
+ .peel-sheet{background-position:53% center}
+}
+@media(prefers-reduced-motion:reduce){.deck-tab{transition:none}.peel-sheet,.peel-curl{display:none!important;animation:none!important}}
