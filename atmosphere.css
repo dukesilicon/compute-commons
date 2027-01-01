@@ -1,0 +1,31 @@
+/* The stone photograph is motionless. Two stationary sky masks receive
+   moving, feathered cloud fields; a shared light cycle follows their passage.
+   Only two cloud transforms and three opacity values are animated. */
+.atmosphere{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size}
+.atmosphere-natural-light{position:absolute;inset:0;background:#0b0b0b;opacity:.04;animation:commons-light 12s ease-in-out infinite -1.2s;animation-play-state:paused}
+.atmosphere-image{position:absolute;width:max(100vw,200vh);height:max(100vh,50vw);width:max(100cqw,200cqh);height:max(100cqh,50cqw);left:50%;top:50%;transform:translate(-50%,-50%)}
+/* Three aperture polygons, joined by retraced, zero-area edges.
+   The mask registers to the full 2:1 photograph, not the viewport. */
+.atmosphere-apertures{position:absolute;inset:0;clip-path:polygon(evenodd,
+ 20.1% 24.9%,27.7% 24.9%,27.7% 63.1%,20.1% 58.1%,20.1% 24.9%,
+ 38.7% 12.4%,60.8% 12.4%,60.8% 75.2%,57.65% 75.2%,57.65% 77%,41.8% 77%,41.8% 75.2%,38.7% 75.2%,38.7% 12.4%,
+ 72.3% 24.9%,79.9% 24.9%,79.9% 58.7%,72.3% 63.2%,72.3% 24.9%,
+ 38.7% 12.4%,20.1% 24.9%)}
+.cloud-drift{position:absolute;left:-13%;top:12%;width:126%;height:67%;opacity:0;transform-origin:50% 60%;animation:commons-cloud 16s linear infinite;animation-play-state:paused;pointer-events:none}
+/* Original, pre-rendered, feathered cloud-density masks. Both are
+   compact WebP alpha textures; no live noise or blur filter is used. */
+.cloud-drift{background-size:100% 100%;background-repeat:no-repeat}
+.cloud-west{background-image:url('assets/cloud-field-a.webp');animation-delay:-3s}
+.cloud-east{background-image:url('assets/cloud-field-b.webp');animation-delay:-11s}
+@keyframes commons-cloud{
+ 0%{transform:translate3d(-12%,1%,0) scale(1.02,.95);opacity:0}
+ 15%{opacity:.84}
+ 42%{transform:translate3d(-2%,0,0) scale(1.05,1.06);opacity:1}
+ 74%{transform:translate3d(7%,-1.5%,0) scale(1.09,1.02);opacity:.91}
+ 100%{transform:translate3d(14%,-2%,0) scale(1.12,.97);opacity:0}
+}
+@keyframes commons-light{0%,100%{opacity:.025}28%{opacity:.21}53%{opacity:.045}73%{opacity:.14}88%{opacity:.025}}
+.atmosphere[data-active] .cloud-drift,.atmosphere[data-active] .atmosphere-natural-light{animation-play-state:running}
+@media(max-width:740px){.atmosphere-image{left:53%;transform:translate(-53%,-50%)}}
+@media(prefers-reduced-motion:reduce),print{.atmosphere{display:none}}
+.atmosphere[data-static]{display:none}
